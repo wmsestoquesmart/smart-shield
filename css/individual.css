@@ -22,8 +22,39 @@
 
 .related-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+/* cards dos recomendados mais enxutos que os do catálogo */
+.related-grid .product-card {
+  padding: 16px 16px 18px;
+  border-radius: 22px;
+}
+.related-grid .product-image {
+  height: 160px;
+}
+.related-grid .product-image img {
+  max-height: 130px;
+}
+.related-grid .product-info h3 {
+  font-size: 0.98rem;
+  min-height: 0;
+}
+.related-grid .product-info {
+  flex: 1;
+}
+.related-grid .product-info p {
+  height: auto;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+/* botões alinhados no pé do card, mesmo com nomes de 1 ou 3 linhas */
+.related-grid .buy-button {
+  margin-top: auto;
+  padding: 12px;
+}
+.related-grid .product-image {
+  margin-top: 18px;
 }
 
 .related-card {

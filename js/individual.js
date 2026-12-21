@@ -168,7 +168,7 @@ aoCarregar(() => {
         categoriasRelacionadas.includes(p.categoria) && p.id !== produto.id,
     )
     .sort(() => Math.random() - 0.5)
-    .slice(0, 3);
+    .slice(0, 4);
   const relatedGrid = document.querySelector(".related-grid");
   relacionados.forEach((produto) => {
     relatedGrid.innerHTML += criarCardProduto(produto);
