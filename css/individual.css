@@ -49,8 +49,11 @@
   line-height: 1.5;
 }
 /* botões alinhados no pé do card, mesmo com nomes de 1 ou 3 linhas */
-.related-grid .buy-button {
+/* a descrição desce junto com o botão; a sobra fica entre o título e a descrição */
+.related-grid .description-wrapper {
   margin-top: auto;
+}
+.related-grid .buy-button {
   padding: 12px;
 }
 .related-grid .product-image {
