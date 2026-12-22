@@ -16,7 +16,7 @@ function criarCardProduto(produto) {
 
             <div class="product-info">
                 <div class="product-texto">
-                    <span class="product-badge">${esc(selo.charAt(0).toUpperCase() + selo.slice(1).toLowerCase())}</span>
+                    <span class="product-badge ${esc(produto.badgeClass)}">${esc(selo.charAt(0).toUpperCase() + selo.slice(1).toLowerCase())}</span>
                     <h3>${esc(produto.nome)}</h3>
                     <p>${esc(produto.descricao)}</p>
                 </div>

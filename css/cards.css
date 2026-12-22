@@ -54,6 +54,23 @@
   transition: color 0.45s;
 }
 
+/* cor de cada selo, escolhida no painel */
+.badge-premium {
+  color: #ff4e00;
+}
+
+.badge-destaque {
+  color: #d4af37;
+}
+
+.badge-comum {
+  color: #b3b3b3;
+}
+
+.badge-acessorio {
+  color: #4aa9cf;
+}
+
 .product-info h3 {
   margin-top: 4px;
   font-size: 20px;
