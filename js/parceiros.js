@@ -55,6 +55,10 @@ const estados = [
 const selectEstado = document.querySelector("#estado");
 const selectCidade = document.querySelector("#cidade");
 
+// listas personalizadas (js/lista.js)
+if (selectEstado) criarLista(selectEstado, "Buscar estado");
+const listaCidade = selectCidade && criarLista(selectCidade, "Buscar cidade");
+
 // campo que entra no lugar da lista quando o IBGE não responde
 const cidadeDigitada = document.createElement("input");
 cidadeDigitada.type = "text";
@@ -66,7 +70,7 @@ cidadeDigitada.maxLength = 80;
 cidadeDigitada.required = true;
 
 function mostrarListaDeCidades(texto) {
-  if (cidadeDigitada.isConnected) cidadeDigitada.replaceWith(selectCidade);
+  if (cidadeDigitada.isConnected) cidadeDigitada.replaceWith(listaCidade);
   selectCidade.innerHTML = `<option value="" disabled selected>${texto}</option>`;
   selectCidade.disabled = true;
 }
@@ -109,7 +113,7 @@ if (selectEstado && selectCidade) {
       console.error("Erro ao buscar cidades:", erro);
       if (selectEstado.value !== uf) return;
       cidadeDigitada.value = "";
-      selectCidade.replaceWith(cidadeDigitada);
+      listaCidade.replaceWith(cidadeDigitada);
     } finally {
       clearTimeout(limite);
     }
@@ -148,6 +152,13 @@ function avisar(texto, tipo, whatsappUrl) {
 if (formParceiro) {
   const botaoEnviar = formParceiro.querySelector(".btn-enviar");
 
+  // o aviso do próprio site substitui o balão padrão do navegador
+  formParceiro.noValidate = true;
+  const desmarcar = (e) =>
+    e.target.closest(".form-group")?.classList.remove("falta");
+  formParceiro.addEventListener("input", desmarcar);
+  formParceiro.addEventListener("change", desmarcar);
+
   formParceiro.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (botaoEnviar.disabled) return;
@@ -161,11 +172,30 @@ if (formParceiro) {
       .filter((c) => c.checked)
       .map((c) => c.value);
 
-    if (!nome || !contato || !estado || !cidade || interesses.length === 0) {
+    const faltando = [
+      [nome, "nome", "#nome"],
+      [contato, "contato", "#contato"],
+      [estado, "estado", "#estado"],
+      [cidade, "cidade", "#cidade"],
+      [interesses.length, "o que você precisa", 'input[name="interesse"]'],
+    ].filter(([preenchido]) => !preenchido);
+
+    formParceiro
+      .querySelectorAll(".falta")
+      .forEach((grupo) => grupo.classList.remove("falta"));
+
+    if (faltando.length) {
+      faltando.forEach(([, , campo]) =>
+        formParceiro
+          .querySelector(campo)
+          .closest(".form-group")
+          .classList.add("falta"),
+      );
       avisar(
-        "Preencha nome, contato, estado, cidade e selecione ao menos uma opção de interesse.",
+        `Falta preencher: ${faltando.map(([, texto]) => texto).join(", ")}.`,
         "erro",
       );
+      formParceiro.querySelector(faltando[0][2]).focus();
       return;
     }
 
