@@ -18,7 +18,8 @@
     <meta property="og:image:alt" content="Smart Shield: películas e máquinas de corte para a sua loja" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="css/main.css?v=4" />
-    <link rel="stylesheet" href="css/index.css?v=4" />
+    <link rel="preload" as="image" href="imagens/produtos/maq.webp" type="image/webp" />
+    <link rel="stylesheet" href="css/index.css?v=5" />
     <link rel="stylesheet" href="css/passos.css?v=3" />
     <link rel="stylesheet" href="css/folha.css?v=2" />
     <link rel="stylesheet" href="css/cards.css?v=3" />
@@ -110,6 +111,28 @@
     </header>
 
     <section class="hero">
+      <!-- a máquina cortando a película; o corte se desenha quando a página abre -->
+      <svg class="hero-arte" viewBox="0 200 900 690" aria-hidden="true">
+        <defs>
+          <linearGradient id="pelicula" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity="0.07" />
+            <stop offset="0.42" stop-color="#fff" stop-opacity="0.2" />
+            <stop offset="0.5" stop-color="#fff" stop-opacity="0.34" />
+            <stop offset="0.58" stop-color="#fff" stop-opacity="0.16" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0.09" />
+          </linearGradient>
+        </defs>
+        <g transform="matrix(1 -0.105 -0.34 0.62 277 621)">
+          <rect class="hero-pelicula" width="500" height="400" fill="url(#pelicula)" />
+          <g class="hero-corte">
+            <path pathLength="1" d="M195 40H90a30 30 0 0 0-30 30V330a30 30 0 0 0 30 30H195a30 30 0 0 0 30-30V70a30 30 0 0 0-30-30Z" />
+            <rect pathLength="1" x="78" y="58" width="66" height="70" rx="18" />
+            <path pathLength="1" d="M440 250V70a30 30 0 0 0-30-30H305a30 30 0 0 0-30 30V330a30 30 0 0 0 30 30h40" />
+            <rect pathLength="1" x="293" y="58" width="66" height="70" rx="18" />
+          </g>
+        </g>
+        <image href="imagens/produtos/maq.webp" width="900" height="900" />
+      </svg>
       <div class="hero-text">
         <h1>Proteção Premium Para Seus Dispositivos.</h1>
         <p>
