@@ -115,6 +115,10 @@ aoCarregar(() => {
 </a>
 `;
 
+  revelar(container.querySelectorAll(".hero-image, .hero-content"));
+  revelar(container.querySelectorAll(".feature"));
+  revelar(container.querySelectorAll(".stat"));
+
   // animação das barras de estatísticas
   const statsSection = container.querySelector(".comparison");
   const observer = new IntersectionObserver(
@@ -128,24 +132,16 @@ aoCarregar(() => {
             // anima a barra
             bar.style.width = bar.dataset.width;
 
-            // anima o número
-            const valorFinal = parseInt(valores[index].dataset.value);
-            let valorAtual = 0;
-
-            const duracao = 1200; // mesma duração da barra
-            const intervalo = 20;
-            const incremento = valorFinal / (duracao / intervalo);
-
-            const contador = setInterval(() => {
-              valorAtual += incremento;
-
-              if (valorAtual >= valorFinal) {
-                valorAtual = valorFinal;
-                clearInterval(contador);
-              }
-
-              valores[index].textContent = `${Math.round(valorAtual)}%`;
-            }, intervalo);
+            // o número acompanha a barra: mesma duração e mesma curva
+            const valorFinal = Number(valores[index].dataset.value);
+            const inicio = performance.now();
+            const contar = (agora) => {
+              const t = Math.min(1, Math.max(0, (agora - inicio) / 1400));
+              const andado = 1 - (1 - t) ** 3;
+              valores[index].textContent = `${Math.round(valorFinal * andado)}%`;
+              if (t < 1) requestAnimationFrame(contar);
+            };
+            requestAnimationFrame(contar);
           }, index * 150);
         });
         obs.unobserve(entry.target);
@@ -173,4 +169,5 @@ aoCarregar(() => {
   relacionados.forEach((produto) => {
     relatedGrid.innerHTML += criarCardProduto(produto);
   });
+  revelar(relatedGrid.children);
 });

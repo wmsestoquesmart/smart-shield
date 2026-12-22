@@ -141,6 +141,11 @@ function contatoValido(contato) {
 function avisar(texto, tipo, whatsappUrl) {
   formAviso.textContent = texto;
   formAviso.className = `form-aviso ${tipo}`;
+  if (!menosMovimento.matches)
+    formAviso.animate(
+      [{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }],
+      { duration: 350, easing: SUAVE },
+    );
   if (!whatsappUrl) return;
 
   const link = document.createElement("a");

@@ -126,7 +126,7 @@ function criarLista(select, textoBusca) {
   function fechar(voltar = false) {
     if (painel.hidden) return;
     painel.hidden = true;
-    caixa.classList.remove("aberta", "para-cima");
+    caixa.classList.remove("aberta");
     botao.setAttribute("aria-expanded", "false");
     if (voltar) botao.focus({ preventScroll: true });
   }

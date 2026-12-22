@@ -6,6 +6,7 @@ aoCarregar(() => {
 
   // mesmos cards do catálogo
   grid.innerHTML = destaques.map((produto) => criarCardProduto(produto)).join("");
+  revelar(grid.children);
 });
 
 // parte da distribuição das categorias

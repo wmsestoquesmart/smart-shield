@@ -10,8 +10,86 @@ body {
   color: white;
 }
 
+:root {
+  --suave: cubic-bezier(0.22, 1, 0.36, 1); /* começa rápido e pousa devagar */
+}
+
 html {
   scroll-behavior: smooth;
+}
+
+/* troca de página sem piscar */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  header {
+    view-transition-name: menu;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.35s;
+  }
+}
+
+/* barra de rolagem (js/rolagem.js) */
+@media (hover: hover) and (pointer: fine) and (scripting: enabled) {
+  html {
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.barra-rolagem {
+  position: fixed;
+  z-index: 10000;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  opacity: 0;
+  pointer-events: none;
+  touch-action: none;
+  transition: opacity 0.6s;
+}
+
+.barra-rolagem.visivel {
+  opacity: 1;
+  pointer-events: auto;
+  transition-duration: 0.2s;
+}
+
+.barra-rolagem div {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 16px;
+}
+
+.barra-rolagem div::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 4px;
+  bottom: 0;
+  width: 5px;
+  border-radius: 5px;
+  background: #6b6b6b;
+  transition:
+    width 0.3s var(--suave),
+    background 0.3s;
+}
+
+.barra-rolagem:hover div::before,
+.barra-rolagem.arrastando div::before {
+  width: 8px;
+  background: #b5b5b5;
 }
 
 a {
@@ -40,7 +118,12 @@ a {
   opacity: 0;
   visibility: hidden;
   transform: translateY(15px);
-  transition: 0.3s ease;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s,
+    transform 0.5s var(--suave),
+    background 0.3s,
+    color 0.3s;
   z-index: 9998;
 }
 
@@ -63,61 +146,51 @@ a {
   bottom: 25px;
   background: #008b33;
   height: 45px;
-  width: 45px;
+  min-width: 45px;
+  padding: 0 11.5px;
   border-radius: 999px;
   display: flex;
   align-items: center;
-  justify-content: center;
   overflow: hidden;
-  transition: 0.3s ease;
   color: white;
   text-decoration: none;
   z-index: 9999;
 }
 
+.whatsapp-float svg {
+  flex: none;
+}
+
+/* abre junto com o texto, sem salto */
 .whatsapp-float p {
+  max-width: 0;
+  padding-left: 0;
   white-space: nowrap;
   opacity: 0;
-  width: 0;
-  transition: 0.3s;
+  transition:
+    max-width 0.6s var(--suave),
+    padding 0.6s var(--suave),
+    opacity 0.3s;
 }
 
-.whatsapp-float:hover {
-  width: 180px;
-  gap: 12px;
-}
-
-.whatsapp-float:hover p {
+.whatsapp-float:hover p,
+.whatsapp-float:focus-visible p {
+  max-width: 140px;
+  padding: 0 8px 0 12px;
   opacity: 1;
-  width: auto;
 }
 
 /* animações */
 
-.reveal {
-  opacity: 0;
-  transform: translateY(50px);
-  transition:
-    opacity 0.8s ease-out,
-    transform 0.8s ease-out;
-}
-
+/* o movimento de entrada fica em js/main.js */
+.reveal,
 .revealX {
   opacity: 0;
-  transform: translateX(-50px);
-  transition:
-    opacity 0.8s ease-out,
-    transform 0.8s ease-out;
 }
 
-.reveal.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
+.reveal.show,
 .revealX.show {
   opacity: 1;
-  transform: translateX(0);
 }
 
 /* footer */
@@ -232,6 +305,13 @@ nav a:hover {
   font-size: 28px;
   font-weight: 900;
   color: #fc5b16;
+  cursor: pointer;
+}
+
+.logo:focus-visible {
+  outline: 2px solid #e8e8e8;
+  outline-offset: 6px;
+  border-radius: 6px;
 }
 
 .logo img {
@@ -257,8 +337,22 @@ nav a:hover {
   min-width: 100px;
   opacity: 0;
   visibility: hidden;
-  transition: 0.6s;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.3s,
+    visibility 0.3s,
+    transform 0.45s var(--suave);
   list-style: none;
+}
+
+/* ponte até o menu: o mouse atravessa o espaço sem fechar */
+.dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -32px;
+  left: 0;
+  right: 0;
+  height: 32px;
 }
 
 .menu {
@@ -275,13 +369,11 @@ nav a:hover {
   list-style: none;
 }
 
-.dropdown-menu a:hover {
-  border-radius: 10px;
-}
-
-.dropdown:hover .dropdown-menu {
+.dropdown:hover > .dropdown-menu,
+.dropdown:focus-within > .dropdown-menu {
   opacity: 1;
   visibility: visible;
+  transform: none;
 }
 
 .dropdown a {
@@ -357,17 +449,32 @@ nav a:hover {
     display: flex;
   }
 
+  /* abre até a altura exata do conteúdo */
   header nav {
     width: 100%;
-    max-height: 0;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.5s var(--suave),
+      margin-top 0.5s var(--suave),
+      opacity 0.3s,
+      visibility 0.5s;
+  }
+
+  header nav > .menu {
+    min-height: 0;
     overflow: hidden;
-    transition: max-height 0.35s ease;
   }
 
   header nav.open {
+    grid-template-rows: 1fr;
     max-height: 70vh;
     overflow-y: auto;
     margin-top: 18px;
+    opacity: 1;
+    visibility: visible;
   }
 
   .menu {
@@ -395,12 +502,17 @@ nav a:hover {
     background: transparent;
     border: none;
     box-shadow: none;
-    transition: max-height 0.3s ease;
+    transform: none;
+    transition: max-height 0.4s var(--suave);
     padding-left: 14px;
   }
 
+  .dropdown-menu::before {
+    content: none;
+  }
+
   .dropdown.open .dropdown-menu {
-    max-height: 300px;
+    max-height: 180px;
   }
 
   .dropdown-menu a {
@@ -425,4 +537,86 @@ nav a:hover {
 
 .breadcrumb span:not(:last-child) {
   color: #666;
+}
+
+/* aviso de cookies e privacidade (js/aviso-privacidade.js) */
+.aviso-privacidade {
+  position: fixed;
+  z-index: 9997;
+  left: 25px;
+  bottom: 25px;
+  width: min(400px, calc(100vw - 112px)); /* não encosta no WhatsApp */
+  padding: 20px 22px;
+  background: #161616;
+  border: 1px solid #2e2e2e;
+  border-radius: 16px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px);
+  transition:
+    opacity 0.4s,
+    visibility 0.4s,
+    transform 0.6s var(--suave);
+}
+
+.aviso-privacidade.visivel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.aviso-privacidade p {
+  color: #d0d0d0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.aviso-privacidade div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 16px;
+}
+
+.aviso-privacidade button {
+  padding: 10px 20px;
+  background: #f2f2f2;
+  border: none;
+  border-radius: 10px;
+  color: #0a0a0a;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.aviso-privacidade button:hover {
+  background: #fff;
+}
+
+.aviso-privacidade a {
+  font-size: 0.92rem;
+  text-decoration: underline;
+  text-decoration-color: #5a5a5a;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .aviso-privacidade {
+    left: 14px;
+    bottom: 14px;
+    width: calc(100vw - 98px);
+    padding: 16px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso-privacidade,
+  .back-to-top,
+  .dropdown-menu,
+  header nav {
+    transition: none;
+  }
 }

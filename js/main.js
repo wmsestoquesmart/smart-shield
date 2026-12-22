@@ -3,10 +3,7 @@ const backToTop = document.querySelector("#backToTop");
 if (backToTop) {
   backToTop.addEventListener("click", (e) => {
     e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    irParaTopo();
   });
   window.addEventListener("scroll", () => {
     if (window.scrollY > 500) {
@@ -51,62 +48,66 @@ if (menuToggle && nav) {
   });
 }
 
-// animação do reveal
-const reveals = document.querySelectorAll(".reveal");
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      const element = entry.target;
-      const delay = element.dataset.delay || 0;
-      if (entry.isIntersecting) {
-        element.style.transitionDelay = `${delay}ms`;
-        element.classList.add("show");
-      } else {
-        element.style.transitionDelay = "0ms";
-        element.classList.remove("show");
-      }
+// entrada suave: cada elemento aparece uma vez só
+const SUAVE = "cubic-bezier(0.22, 1, 0.36, 1)";
+const menosMovimento = matchMedia("(prefers-reduced-motion: reduce)");
+const observador = new IntersectionObserver(
+  (entradas) => {
+    entradas.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      observador.unobserve(target);
+      target.classList.add("show");
+      if (menosMovimento.matches) return;
+      const deLado = target.classList.contains("revealX");
+      target.animate(
+        [
+          { opacity: 0, transform: deLado ? "translateX(-28px)" : "translateY(28px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        {
+          duration: 900,
+          delay: Number(target.dataset.delay) || 0,
+          easing: SUAVE,
+          fill: "backwards",
+        },
+      );
     });
   },
-  {
-    threshold: 0.15,
-  },
+  { threshold: 0.12 },
 );
-reveals.forEach((reveal) => {
-  observer.observe(reveal);
-});
+document
+  .querySelectorAll(".reveal, .revealX")
+  .forEach((elemento) => observador.observe(elemento));
 
-// animação do revealX
-const revealsX = document.querySelectorAll(".revealX");
-const observerX = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      const element = entry.target;
-      const delay = element.dataset.delay || 0;
-      if (entry.isIntersecting) {
-        element.style.transitionDelay = `${delay}ms`;
-        element.classList.add("show");
-      } else {
-        element.style.transitionDelay = "0ms";
-        element.classList.remove("show");
-      }
-    });
-  },
-  {
-    threshold: 0.15,
-  },
-);
-revealsX.forEach((reveal) => {
-  observerX.observe(reveal);
-});
+// para o que é criado depois, como os cards: um entra logo após o outro
+function revelar(elementos) {
+  [...elementos].forEach((elemento, i) => {
+    elemento.dataset.delay = (i % 4) * 80;
+    elemento.classList.add("reveal");
+    observador.observe(elemento);
+  });
+}
 
 // footer
 const anoFooter = document.querySelector("#footer-year");
 if (anoFooter) anoFooter.textContent = new Date().getFullYear();
 
-// header clicável
+// logo do menu: volta ao topo da página em que a pessoa está
 const logoHeader = document.querySelector("#logo");
 if (logoHeader) {
-  logoHeader.addEventListener("click", () => {
-    window.location.href = "./index.html";
+  logoHeader.setAttribute("role", "button");
+  logoHeader.setAttribute("aria-label", "Smart Shield, voltar ao topo");
+  logoHeader.tabIndex = 0;
+  const subir = () => {
+    nav?.classList.remove("open");
+    menuToggle?.classList.remove("open");
+    menuToggle?.setAttribute("aria-expanded", "false");
+    irParaTopo();
+  };
+  logoHeader.addEventListener("click", subir);
+  logoHeader.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    subir();
   });
 }
