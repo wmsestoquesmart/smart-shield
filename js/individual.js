@@ -24,13 +24,6 @@ aoCarregar(() => {
 
   criarBreadcrumb();
 
-  const nomesCategorias = {
-    peliculas: "Películas",
-    maquinas: "Máquinas",
-    acessorios: "Acessórios",
-    limpeza: "Limpeza",
-  };
-
   // aquela parte de clicar na disponibilidade/soliciar orçamento
   document.title = `${produto.nome} | Smart Shield`;
   const mensagem = encodeURIComponent(
@@ -41,71 +34,76 @@ aoCarregar(() => {
     .querySelectorAll(".letreiro-zap")
     .forEach((link) => (link.href = whatsappLink));
 
+  const selo = String(produto.badge || "").trim();
+
   // estrutura do html individual
   const container = document.querySelector("#produto-container");
   container.innerHTML = `
 
-<section class="hero">
-    <div class="hero-image">
+<section class="produto-topo">
+    <div class="produto-palco">
         <img src="${esc(produto.imagem)}" alt="${esc(produto.nome)}">
     </div>
-    <div class="hero-content">
-        <span class="badge ${esc(produto.badgeClass)}">${esc(produto.badge)}</span> 
+    <div class="produto-texto">
+        <span class="produto-selo ${esc(produto.badgeClass)}">${esc(selo.charAt(0).toUpperCase() + selo.slice(1).toLowerCase())}</span>
         <h1>${esc(produto.nome)}</h1>
-        <p class="subtitle">${esc(produto.subtitulo)}</p>
-        <button onclick="window.open('${whatsappLink}','_blank')">Ver Disponibilidade</button>
+        <p>${esc(produto.subtitulo)}</p>
+        <a class="produto-botao" href="${whatsappLink}" target="_blank" rel="noopener">Ver disponibilidade</a>
+        <dl>
+            <div><dt>Pedido mínimo</dt><dd>Não tem</dd></div>
+            <div><dt>Pagamento</dt><dd>PIX ou cartão em até 6x sem juros</dd></div>
+        </dl>
     </div>
-
-    
 </section>
 
-<section class="features">
+<section class="diferenciais">
     <h2>Diferenciais</h2>
-    <div class="grid">
+    <ul role="list">
         ${produto.features
           .map(
             (feature) => `
-            <div class="feature">
+            <li class="diferencial">
                 <h3>${esc(feature.titulo)}</h3>
                 <p>${esc(feature.texto)}</p>
-            </div>
+            </li>
         `,
           )
           .join("")}
-    </div>
+    </ul>
 </section>
 
-<section class="comparison">
-    <h2>Estatísticas Visuais</h2>
-    <div class="stats-container">
+<section class="desempenho">
+    <h2>Estatísticas visuais</h2>
+    <!-- a lâmina corta cada linha até o valor -->
+    <ul role="list">
         ${produto.stats
-          .map(
-            (stat) => `
-            <div class="stat">
-                <div class="stat-header">
-                    <span>${esc(stat.nome)}</span>
-                    <span class="stat-value" data-value="${Number(stat.valor) || 0}">0%</span>
+          .map((stat) => {
+            const valor = Math.min(100, Math.max(0, Number(stat.valor) || 0));
+            return `
+            <li class="corte-linha-item" data-valor="${valor}" style="--v: ${valor}">
+                <span>${esc(stat.nome)}</span>
+                <div class="corte-trilho" aria-hidden="true">
+                    <i></i>
+                    <svg viewBox="-17 -70 34 70"><path d="M0 0-10-26H10Z" /><rect x="-17" y="-70" width="34" height="45" rx="6" /><rect x="-17" y="-56" width="34" height="6" /></svg>
                 </div>
-                <div class="bar">
-                    <div
-                        class="fill"
-                        data-width="${Number(stat.valor) || 0}%">
-                    </div>
-                </div>
-            </div>
-        `,
-          )
+                <b>${valor}%</b>
+            </li>
+        `;
+          })
           .join("")}
-    </div>
+    </ul>
 </section>
 
-<section class="cta">
-    <h2>${esc(produto.cta.titulo)}</h2>
-    <button onclick="window.open('${whatsappLink}','_blank')">${esc(produto.cta.botao)}</button>
+<section class="chamada chamada-${esc(produto.categoria)}">
+    <div>
+        <h2>${esc(produto.cta.titulo)}</h2>
+        <a class="produto-botao" href="${whatsappLink}" target="_blank" rel="noopener">${esc(produto.cta.botao)}</a>
+    </div>
+    <img src="${esc(produto.imagem)}" alt="" loading="lazy">
 </section>
 
 <section class="related-products">
-    <h2>Você também pode gostar de</h2>
+    <h2>Você também pode gostar</h2>
     <div class="related-grid"></div>
 </section>
 
@@ -118,44 +116,35 @@ aoCarregar(() => {
 </a>
 `;
 
-  revelar(container.querySelectorAll(".hero-image, .hero-content"));
-  revelar(container.querySelectorAll(".feature"));
-  revelar(container.querySelectorAll(".stat"));
+  revelar(container.querySelectorAll(".produto-palco, .produto-texto"));
+  revelar(container.querySelectorAll(".diferencial"));
 
-  // animação das barras de estatísticas
-  const statsSection = container.querySelector(".comparison");
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const barras = statsSection.querySelectorAll(".fill");
-        const valores = statsSection.querySelectorAll(".stat-value");
-        barras.forEach((bar, index) => {
-          setTimeout(() => {
-            // anima a barra
-            bar.style.width = bar.dataset.width;
-
-            // o número acompanha a barra: mesma duração e mesma curva
-            const valorFinal = Number(valores[index].dataset.value);
-            const inicio = performance.now();
-            const contar = (agora) => {
-              const t = Math.min(1, Math.max(0, (agora - inicio) / 1400));
-              const andado = 1 - (1 - t) ** 3;
-              valores[index].textContent = `${Math.round(valorFinal * andado)}%`;
-              if (t < 1) requestAnimationFrame(contar);
-            };
-            requestAnimationFrame(contar);
-          }, index * 150);
-        });
-        obs.unobserve(entry.target);
-      });
-    },
-    {
-      threshold: 0.4,
-    },
-  );
-
-  observer.observe(statsSection);
+  // estatísticas: linha, lâmina e número andam juntos quando aparecem
+  const linhas = [...container.querySelectorAll(".corte-linha-item")];
+  if (!menosMovimento.matches) {
+    const mostrar = (linha, valor) => {
+      linha.style.setProperty("--v", valor.toFixed(2));
+      linha.querySelector("b").textContent = `${Math.round(valor)}%`;
+    };
+    linhas.forEach((linha) => mostrar(linha, 0));
+    const aoAparecer = new IntersectionObserver(
+      (entradas) =>
+        entradas.forEach(({ isIntersecting, target }) => {
+          if (!isIntersecting) return;
+          aoAparecer.unobserve(target);
+          const final = Number(target.dataset.valor);
+          const inicio = performance.now();
+          const andar = (agora) => {
+            const t = Math.min(1, Math.max(0, (agora - inicio) / 1600));
+            mostrar(target, final * (1 - (1 - t) ** 3));
+            if (t < 1) requestAnimationFrame(andar);
+          };
+          requestAnimationFrame(andar);
+        }),
+      { threshold: 0.6 },
+    );
+    linhas.forEach((linha) => aoAparecer.observe(linha));
+  }
 
   // identificar os produtos relacionados
   const categoriasRelacionadas = produto.relacionadosCategorias || [
