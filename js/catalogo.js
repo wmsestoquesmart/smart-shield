@@ -122,11 +122,4 @@ aoCarregar(() => {
       behavior: "smooth",
     });
   }
-
-  // card inteiro clicável
-  cards.forEach((card) => {
-    card.addEventListener("click", () => {
-      window.location.href = `./individual.html?id=${card.dataset.id}`;
-    });
-  });
 });

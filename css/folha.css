@@ -183,18 +183,9 @@
   margin: var(--topo, 90px) 8% 0;
 }
 
-/* o rodapé já tem o WhatsApp e a logo do menu volta ao topo */
-.whatsapp-float {
-  transition:
-    opacity 0.4s,
-    visibility 0.4s;
-}
-
-.rodape-aberto .whatsapp-float,
-.rodape-aberto .back-to-top {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+/* sobre o laranja o vidro escurece, para a logo continuar legível */
+.rodape-aberto header {
+  background: rgba(15, 15, 15, 0.86);
 }
 
 @media (max-width: 999px) {

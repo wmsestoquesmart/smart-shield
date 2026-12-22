@@ -27,11 +27,21 @@ function criarCardProduto(produto) {
                     <p>${esc(produto.descricao)}</p>
                 </div>
 
-                <button class="buy-button"
-                    onclick="window.location.href='./individual.html?id=${encodeURIComponent(produto.id)}'">
+                <a class="buy-button" href="./individual.html?id=${encodeURIComponent(produto.id)}">
                     Ver Produto
-                </button>
+                </a>
             </div>
         </div>
     `;
 }
+
+// o card inteiro abre o produto, em qualquer página
+document.addEventListener("click", (e) => {
+  const card = e.target.closest?.(".product-card");
+  if (!card || e.target.closest("a")) return;
+  if (String(getSelection())) return; // estava selecionando o texto
+  // repassa o clique ao link: Ctrl + clique continua abrindo em outra aba
+  card
+    .querySelector(".buy-button")
+    .dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey }));
+});
