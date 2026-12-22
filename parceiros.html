@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Seja um Parceiro | Smart Shield</title>
-    <link rel="stylesheet" href="css/main.css" />
-    <link rel="stylesheet" href="css/parceiros.css?v=3" />
+    <link rel="stylesheet" href="css/main.css?v=2" />
+    <link rel="stylesheet" href="css/parceiros.css?v=4" />
     <link rel="stylesheet" href="css/cards.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap"
@@ -171,32 +171,51 @@
     <!-- FORMULÁRIO -->
 
     <section class="formulario" id="cadastro">
-      <h2>Cadastre-se para ser parceiro</h2>
-      <p class="formulario-sub">
-        Preencha os dados abaixo e nossa equipe entra em contato com você.
-      </p>
+      <div class="formulario-texto">
+        <h2>Cadastre-se para ser parceiro</h2>
+        <p class="formulario-sub">
+          Preencha seus dados e nossa equipe entra em contato com você.
+        </p>
+
+        <dl class="formulario-fatos">
+          <div>
+            <dt>Para quem</dt>
+            <dd>Loja física com CNPJ ativo</dd>
+          </div>
+          <div>
+            <dt>Análise</dt>
+            <dd>Normalmente em até 24 horas úteis</dd>
+          </div>
+          <div>
+            <dt>Pedido mínimo</dt>
+            <dd>Não tem</dd>
+          </div>
+        </dl>
+      </div>
 
       <form id="formParceiro" class="form-parceiro">
-        <div class="form-group">
-          <label for="nome">Nome completo</label>
-          <input
-            type="text"
-            id="nome"
-            name="nome"
-            placeholder="Digite seu nome"
-            required
-          />
-        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nome">Nome completo</label>
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              placeholder="Digite seu nome"
+              required
+            />
+          </div>
 
-        <div class="form-group">
-          <label for="contato">Como podemos entrar em contato?</label>
-          <input
-            type="text"
-            id="contato"
-            name="contato"
-            placeholder="Telefone com DDD ou e-mail"
-            required
-          />
+          <div class="form-group">
+            <label for="contato">Contato</label>
+            <input
+              type="text"
+              id="contato"
+              name="contato"
+              placeholder="Telefone com DDD ou e-mail"
+              required
+            />
+          </div>
         </div>
 
         <div class="form-row">
@@ -221,27 +240,15 @@
           <label>O que você precisa?</label>
           <div class="opcoes-interesse">
             <label class="checkbox-opcao">
-              <input
-                type="checkbox"
-                name="interesse"
-                value="aluguel"
-              />
+              <input type="checkbox" name="interesse" value="aluguel" />
               <span>Máquina de aluguel (bloqueada)</span>
             </label>
             <label class="checkbox-opcao">
-              <input
-                type="checkbox"
-                name="interesse"
-                value="venda"
-              />
+              <input type="checkbox" name="interesse" value="venda" />
               <span>Máquina de venda (desbloqueada)</span>
             </label>
             <label class="checkbox-opcao">
-              <input
-                type="checkbox"
-                name="interesse"
-                value="insumos"
-              />
+              <input type="checkbox" name="interesse" value="insumos" />
               <span>Insumos / Acessórios</span>
             </label>
           </div>
@@ -255,90 +262,105 @@
     <!-- FAQ -->
 
     <section class="faq">
-      <h2>Perguntas Frequentes</h2>
+      <div class="faq-topo">
+        <h2>Perguntas Frequentes</h2>
+        <p>
+          Ficou outra dúvida?
+          <a
+            href="https://wa.me/554499485216?text=Olá!%20Tenho%20uma%20dúvida%20sobre%20a%20parceria%20com%20a%20Smart%20Shield."
+            target="_blank"
+            rel="noopener"
+            >Pergunte no WhatsApp</a
+          >
+        </p>
+      </div>
 
       <div class="faq-container">
-        <div class="faq-item revealX" data-delay="0">
-          <button class="faq-question">
-            Preciso ter CNPJ?
-            <span>+</span>
-          </button>
+        <div class="faq-coluna">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              Preciso ter CNPJ?
+              <span aria-hidden="true"></span>
+            </button>
 
-          <div class="faq-answer">
-            <p>
-              Sim. Para se tornar um parceiro da Smart Shield é necessário
-              possuir CNPJ ativo e loja física.
-            </p>
+            <div class="faq-answer">
+              <p>
+                Sim. Para se tornar um parceiro da Smart Shield é necessário
+                possuir CNPJ ativo e loja física.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              Existe pedido mínimo?
+              <span aria-hidden="true"></span>
+            </button>
+
+            <div class="faq-answer">
+              <p>
+                Não. Não temos uma quantidade ou valor de pedido mínimo. Você
+                pode solicitar o que desejar, de acordo com a disponibilidade de
+                estoque.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              Quanto tempo leva a análise?
+              <span aria-hidden="true"></span>
+            </button>
+
+            <div class="faq-answer">
+              <p>Normalmente em até 24 horas úteis.</p>
+            </div>
           </div>
         </div>
 
-        <div class="faq-item revealX" data-delay="100">
-          <button class="faq-question">
-            Existe pedido mínimo?
-            <span>+</span>
-          </button>
+        <div class="faq-coluna">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              A Smart Shield fornece treinamento?
+              <span aria-hidden="true"></span>
+            </button>
 
-          <div class="faq-answer">
-            <p>
-              Não. Não temos uma quantidade ou valor de pedido mínimo. Você pode
-              solicitar o que desejar, de acordo com a disponibilidade de
-              estoque.
-            </p>
+            <div class="faq-answer">
+              <p>
+                Sim. Fornecemos treinamento completo para utilização das
+                máquinas, corte e aplicação de películas, além de materiais de
+                marketing para divulgação da sua loja.
+              </p>
+            </div>
           </div>
-        </div>
 
-        <div class="faq-item revealX" data-delay="200">
-          <button class="faq-question">
-            Quanto tempo leva a análise?
-            <span>+</span>
-          </button>
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              Como funciona o suporte técnico?
+              <span aria-hidden="true"></span>
+            </button>
 
-          <div class="faq-answer">
-            <p>Normalmente em até 24 horas úteis.</p>
+            <div class="faq-answer">
+              <p>
+                O suporte técnico é realizado via WhatsApp ou ligação. Nossa
+                equipe está disponível para auxiliar em qualquer dúvida ou
+                problema que você possa ter.
+              </p>
+            </div>
           </div>
-        </div>
 
-        <div class="faq-item revealX" data-delay="300">
-          <button class="faq-question">
-            A Smart Shield fornece treinamento?
-            <span>+</span>
-          </button>
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              Quais formas de pagamento são aceitas?
+              <span aria-hidden="true"></span>
+            </button>
 
-          <div class="faq-answer">
-            <p>
-              Sim. Fornecemos treinamento completo para utilização das máquinas,
-              corte e aplicação de películas, além de materiais de marketing
-              para divulgação da sua loja.
-            </p>
-          </div>
-        </div>
-
-        <div class="faq-item revealX" data-delay="300">
-          <button class="faq-question">
-            Como funciona o suporte técnico?
-            <span>+</span>
-          </button>
-
-          <div class="faq-answer">
-            <p>
-              O suporte técnico é realizado via WhatsApp ou ligação. Nossa
-              equipe está disponível para auxiliar em qualquer dúvida ou
-              problema que você possa ter.
-            </p>
-          </div>
-        </div>
-
-        <div class="faq-item revealX" data-delay="300">
-          <button class="faq-question">
-            Quais formas de pagamento são aceitas?
-            <span>+</span>
-          </button>
-
-          <div class="faq-answer">
-            <p>
-              Aceitamos pagamentos via PIX e cartão de crédito em até 6x sem
-              juros.
-            </p>
+            <div class="faq-answer">
+              <p>
+                Aceitamos pagamentos via PIX e cartão de crédito em até 6x sem
+                juros.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -404,7 +426,7 @@
 
     <script src="js/main.js"></script>
     <script src="js/lista.js?v=1"></script>
-    <script src="js/parceiros.js?v=4"></script>
+    <script src="js/parceiros.js?v=5"></script>
     <script src="js/parceiros-supabase.js?v=3"></script>
   </body>
 </html>

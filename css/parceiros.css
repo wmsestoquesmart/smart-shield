@@ -56,8 +56,7 @@
 }
 
 .cta:hover {
-  transform: scale(1.1) translateY(-4px);
-  box-shadow: 0 15px 35px rgba(192, 80, 14, 0.39);
+  background: #ff6a26;
 }
 
 /* BENEFÍCIOS */
@@ -146,20 +145,47 @@
 
 .formulario {
   scroll-margin-top: 110px; /* o menu fixo não cobre o título */
-  width: min(760px, 90%);
+  width: min(1120px, 90%);
   margin: 120px auto;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 72px;
+  align-items: center;
 }
 
 .formulario h2 {
-  text-align: center;
   font-size: 40px;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
 .formulario-sub {
-  text-align: center;
   color: #bdbdbd;
-  margin: 14px auto 50px;
-  max-width: 520px;
+  margin-top: 16px;
+  line-height: 1.6;
+}
+
+/* o que o lojista precisa saber antes de preencher */
+.formulario-fatos {
+  margin-top: 36px;
+}
+
+.formulario-fatos div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 0;
+  border-top: 1px solid #262626;
+}
+
+.formulario-fatos dt {
+  color: #9a9a9a;
+}
+
+.formulario-fatos dd {
+  font-weight: 600;
+  text-align: right;
+  text-wrap: balance;
 }
 
 .form-parceiro {
@@ -167,14 +193,13 @@
   flex-direction: column;
   gap: 26px;
   background: #111;
-  border: 1px solid rgba(104, 1, 1, 0.08);
   border-radius: 20px;
   padding: 40px;
 }
 
 .form-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -198,41 +223,47 @@
   border-radius: 12px;
   font-size: 1rem;
   outline: none;
-  transition: 0.3s;
+  transition: 0.2s;
   appearance: none;
   -webkit-appearance: none;
 }
 
+.form-parceiro input[type="text"]:hover {
+  border-color: #4a4a4a;
+}
+
+/* campo ativo: contraste no lugar de brilho */
 .form-parceiro input[type="text"]:focus {
-  border-color: #ff4e00;
-  box-shadow: 0 0 15px rgba(255, 78, 0, 0.25);
+  border-color: #e8e8e8;
+  background: #1f1f1f;
 }
 
 .opcoes-interesse {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  background: #181818;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .checkbox-opcao {
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: #181818;
-  border: 1px solid #292929;
-  border-radius: 12px;
+  gap: 14px;
   padding: 14px 16px;
   cursor: pointer;
-  transition: 0.3s;
+  transition: background 0.2s;
 }
 
-.checkbox-opcao:hover {
-  border-color: #4a4a4a;
+.checkbox-opcao + .checkbox-opcao {
+  border-top: 1px solid #292929;
+}
+
+.checkbox-opcao:hover,
+.checkbox-opcao:has(input:checked) {
+  background: #1f1f1f;
 }
 
 .checkbox-opcao:has(input:checked) {
-  border-color: #ff4e00;
-  background: #241a12;
   color: #fff;
 }
 
@@ -269,7 +300,7 @@
 }
 
 .checkbox-opcao:hover input {
-  border-color: #ff4e00;
+  border-color: #9a9a9a;
 }
 
 .checkbox-opcao input:checked {
@@ -283,7 +314,7 @@
 }
 
 .checkbox-opcao input:focus-visible {
-  outline: 2px solid #ff4e00;
+  outline: 2px solid #e8e8e8;
   outline-offset: 3px;
 }
 
@@ -339,7 +370,7 @@
   width: 8px;
   height: 8px;
   margin: -4px 3px 0 0;
-  border: solid #ff4e00;
+  border: solid #9a9a9a;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
   transition: transform 0.25s;
@@ -351,8 +382,8 @@
 
 .lista-botao:focus-visible,
 .lista.aberta .lista-botao {
-  border-color: #ff4e00;
-  box-shadow: 0 0 15px rgba(255, 78, 0, 0.25);
+  border-color: #e8e8e8;
+  background: #1f1f1f;
 }
 
 .lista.aberta .lista-botao::after {
@@ -410,7 +441,8 @@
 }
 
 .form-parceiro .lista-busca:focus {
-  box-shadow: none;
+  border-color: #5a5a5a;
+  background: #0d0d0d;
 }
 
 .lista-opcoes {
@@ -442,7 +474,7 @@
 }
 
 .lista-opcoes li[aria-selected="true"] {
-  color: #ff4e00;
+  color: #fff;
   font-weight: 600;
 }
 
@@ -467,7 +499,7 @@
 /* campo que faltou preencher */
 .form-parceiro .falta input[type="text"],
 .falta .lista-botao,
-.falta .checkbox-opcao {
+.falta .opcoes-interesse {
   border-color: #ff4e4e;
 }
 
@@ -507,14 +539,23 @@
   transition: 0.3s;
 }
 
-.btn-enviar:hover {
-  transform: translateY(-3px);
+.btn-enviar:hover:not(:disabled) {
+  background: #ff6a26;
+}
+
+.btn-enviar:focus-visible {
+  outline: 2px solid #e8e8e8;
+  outline-offset: 3px;
 }
 
 .form-aviso {
   text-align: center;
-  font-size: 0.9rem;
-  min-height: 20px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.form-aviso:empty {
+  display: none;
 }
 
 .form-aviso.erro {
@@ -540,66 +581,160 @@
 /* FAQ */
 
 .faq {
-  width: min(900px, 90%);
+  width: min(1120px, 90%);
   margin: 120px auto;
 }
 
+.faq-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-bottom: 40px;
+}
+
 .faq h2 {
-  text-align: center;
-  margin-bottom: 50px;
   font-size: 40px;
+  line-height: 1.15;
+}
+
+.faq-topo p {
+  color: #bdbdbd;
+}
+
+.faq-topo a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #5a5a5a;
+  text-underline-offset: 5px;
+  transition: 0.2s;
+}
+
+.faq-topo a:hover {
+  text-decoration-color: #fff;
+}
+
+.faq-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 72px;
+  align-items: start;
 }
 
 .faq-item {
-  background: #181818;
-  border: 1px solid transparent;
-  border-radius: 14px;
-  margin-bottom: 18px;
-  overflow: hidden;
-  transition: 0.3s;
+  border-top: 1px solid #262626;
 }
 
-.faq-item.active {
-  border-color: #ff4d0063;
+.faq-coluna .faq-item:last-child {
+  border-bottom: 1px solid #262626;
 }
 
 .faq-question {
   width: 100%;
-  padding: 22px 28px;
+  min-height: 72px;
+  padding: 20px 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 24px;
   text-align: left;
   background: none;
   border: none;
-  color: #fff;
-  font-size: 18px;
+  color: #e0e0e0;
+  font-size: 1.075rem;
+  font-weight: 600;
+  line-height: 1.4;
   cursor: pointer;
+  transition: color 0.2s;
 }
 
+.faq-question:hover,
+.faq-item.active .faq-question {
+  color: #fff;
+}
+
+.faq-question:focus-visible {
+  outline: 2px solid #e8e8e8;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* o "mais" vira "menos" quando abre */
 .faq-question span {
-  font-size: 24px;
-  transition: 0.3s;
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: #9a9a9a;
 }
 
-.faq-item.active span {
-  transform: rotate(45deg);
+.faq-question span::before,
+.faq-question span::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 16px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.3s;
+}
+
+.faq-question span::after {
+  transform: rotate(90deg);
+}
+
+.faq-question:hover span {
+  color: #fff;
+}
+
+.faq-item.active .faq-question span {
+  color: #ff4e00;
+}
+
+.faq-item.active .faq-question span::after {
+  transform: rotate(0);
 }
 
 .faq-answer {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.35s ease;
+  visibility: hidden;
+  transition:
+    max-height 0.35s ease,
+    visibility 0.35s;
+}
+
+.faq-item.active .faq-answer {
+  visibility: visible;
 }
 
 .faq-answer p {
-  padding: 0 28px 22px;
+  max-width: 60ch;
+  padding: 0 40px 24px 0;
   color: #bdbdbd;
   line-height: 1.7;
 }
 
 /* responsivo */
+
+@media (max-width: 960px) {
+  .formulario {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .faq-container {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-coluna:first-child .faq-item:last-child {
+    border-bottom: none;
+  }
+}
 
 @media (max-width: 768px) {
   .hero-content h1 {
@@ -614,15 +749,22 @@
     gap: 45px;
   }
 
-  .formulario {
+  .formulario,
+  .faq {
     margin: 80px auto;
   }
 
+  .formulario h2,
+  .faq h2 {
+    font-size: 34px;
+  }
+
   .form-parceiro {
-    padding: 26px;
+    padding: 24px 20px;
   }
 
   .form-row {
     grid-template-columns: 1fr;
+    gap: 26px;
   }
 }
