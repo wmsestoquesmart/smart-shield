@@ -9,17 +9,22 @@ aoCarregar(() => {
   revelar(grid.children);
 });
 
-// parte da distribuição das categorias
-const distribuicao = document.querySelector("#distribuicao");
-if (distribuicao) {
-  distribuicao.addEventListener("click", () => {
-    window.open("./parceiros.html");
+// categorias: abre a que está com o mouse ou o teclado.
+// No toque, abre a que está no meio da tela.
+const categorias = [...document.querySelectorAll(".categoria")];
+const abrirCategoria = (alvo) =>
+  categorias.forEach((el) => el.classList.toggle("ativa", el === alvo));
+categorias.forEach((el) => {
+  el.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "mouse") abrirCategoria(el);
   });
-}
-
-document.querySelectorAll(".categoria-card").forEach((card) => {
-  card.addEventListener("click", () => {
-    const filtro = card.dataset.filter;
-    window.location.href = `./catalogo.html?categoria=${filtro}`;
-  });
+  el.addEventListener("focus", () => abrirCategoria(el));
 });
+const noMeio = new IntersectionObserver(
+  (entradas) =>
+    entradas.forEach(({ isIntersecting, target }) => {
+      if (isIntersecting && innerWidth <= 900) abrirCategoria(target);
+    }),
+  { rootMargin: "-48% 0px -48% 0px" },
+);
+categorias.forEach((el) => noMeio.observe(el));
