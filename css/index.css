@@ -399,13 +399,13 @@
 /* mesma grade do catálogo */
 .featured-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 30px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
-@media (max-width: 1000px) {
+@media (max-width: 1150px) {
   .featured-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 }
 @media (max-width: 600px) {
@@ -414,29 +414,9 @@
   }
 }
 
-.featured-card {
-  position: relative;
-  background: #111111;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 28px;
-  padding: 22px;
-  transition: 0.35s ease;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  justify-content: flex-start;
-}
-
 .featured-card:hover {
   transform: translateY(-8px);
   border-color: #fc5b16;
-}
-
-.featured-card:hover h3 {
-  opacity: 0;
-  text-shadow: none;
-  transition: 0.3s ease;
-  z-index: 1;
 }
 
 .featured-card img {
@@ -447,13 +427,6 @@
   object-fit: contain;
   transform: translateX(27px);
   transition: 0.4s ease;
-}
-
-.featured-card:hover img {
-  transform: scale(1.25) translateX(20px) translateY(25px)
-    rotate(var(--hover-rotate));
-  transition: 0.4s ease;
-  z-index: 10;
 }
 
 .featured-card h3 {
@@ -470,17 +443,6 @@
   transition:
     opacity 0.3s ease,
     transform 0.3s ease;
-}
-
-.featured-card p {
-  color: #9e9e9e;
-  line-height: 1.7;
-  margin-bottom: 10px;
-  height: 50px;
-  font-size: 0.9rem;
-  align-items: center;
-  justify-content: center;
-  position: relative;
 }
 
 .featured-card .badge {
@@ -520,12 +482,6 @@
   outline-offset: 3px;
 }
 
-/* descrição do destaque */
-.description-wrapper {
-  position: relative;
-  cursor: help;
-}
-
 .description-wrapper::after {
   content: attr(data-full);
   position: absolute;
@@ -540,12 +496,6 @@
   opacity: 0;
   visibility: hidden;
   transition: 0.3s;
-  z-index: 9999;
-}
-
-.description-wrapper:hover::after {
-  opacity: 1;
-  visibility: visible;
   z-index: 9999;
 }
 
@@ -682,10 +632,6 @@
 
   .btn {
     text-align: center;
-  }
-
-  .featured-card img {
-    transform: translateX(35px);
   }
 
 }

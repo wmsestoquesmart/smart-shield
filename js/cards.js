@@ -1,47 +1,31 @@
+// card de produto: usado no início, no catálogo e nos relacionados
 function criarCardProduto(produto) {
-  /** não pode tirar, se não quebra os cards ??? */
-  const rotacao = (Math.random() * 8 - 4).toFixed(1);
+  const link = `./individual.html?id=${encodeURIComponent(produto.id)}`;
+  const selo = String(produto.badge || "").trim();
 
   return `
-        <div class="product-card"
+        <article class="product-card"
             data-id="${esc(produto.id)}"
-            data-category="${esc(produto.categoria)}"
-            style="--hover-rotate:${rotacao}deg;">
-
-            <div class="product-badge ${esc(produto.badgeClass)}">
-                ${esc(produto.badge)}
-            </div>
+            data-category="${esc(produto.categoria)}">
 
             <div class="product-image">
                 <img src="${esc(produto.imagem)}"
-                    class="${esc(produto.classe)}"
                     alt="${esc(produto.nome)}"
                     loading="lazy">
             </div>
 
             <div class="product-info">
-                <h3>${esc(produto.nome)}</h3>
-
-                <div class="description-wrapper"
-                    data-full="${esc(produto.descricao)}">
+                <div class="product-texto">
+                    <span class="product-badge">${esc(selo.charAt(0).toUpperCase() + selo.slice(1).toLowerCase())}</span>
+                    <h3>${esc(produto.nome)}</h3>
                     <p>${esc(produto.descricao)}</p>
                 </div>
 
-                <a class="buy-button" href="./individual.html?id=${encodeURIComponent(produto.id)}">
-                    Ver Produto
+                <!-- este link cobre o card inteiro (css/cards.css) -->
+                <a class="buy-button" href="${link}" aria-label="Ver ${esc(produto.nome)}">
+                    <svg viewBox="0 0 30 16" aria-hidden="true"><path d="M0 8h28M21 1l7 7-7 7" /></svg>
                 </a>
             </div>
-        </div>
+        </article>
     `;
 }
-
-// o card inteiro abre o produto, em qualquer página
-document.addEventListener("click", (e) => {
-  const card = e.target.closest?.(".product-card");
-  if (!card || e.target.closest("a")) return;
-  if (String(getSelection())) return; // estava selecionando o texto
-  // repassa o clique ao link: Ctrl + clique continua abrindo em outra aba
-  card
-    .querySelector(".buy-button")
-    .dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey }));
-});
