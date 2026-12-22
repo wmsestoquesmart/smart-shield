@@ -9,15 +9,12 @@ faqs.forEach((faq) => {
 
     faqs.forEach((item) => {
       item.classList.remove("active");
-      item.querySelector(".faq-answer").style.maxHeight = null;
       item.querySelector(".faq-question").setAttribute("aria-expanded", "false");
     });
 
     if (!aberto) {
       faq.classList.add("active");
       button.setAttribute("aria-expanded", "true");
-      const answer = faq.querySelector(".faq-answer");
-      answer.style.maxHeight = answer.scrollHeight + "px";
     }
   });
 });
@@ -223,7 +220,7 @@ if (formParceiro) {
     // na mensagem vai o texto que aparece no formulário
     const precisa = Array.from(checkboxesInteresse)
       .filter((c) => c.checked)
-      .map((c) => c.closest("label").textContent.trim());
+      .map((c) => c.closest("label").textContent.trim().replace(/\s+/g, " "));
 
     const mensagem = encodeURIComponent(
       `Olá! Gostaria de ser parceiro da Smart Shield.\n\n` +
