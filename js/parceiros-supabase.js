@@ -1,31 +1,17 @@
 // ===================================================
 // Guarda o cadastro de parceiro no banco (Supabase).
-// O envio por WhatsApp (js/parceiros.js) continua igual.
+// Quem chama é js/parceiros.js, no envio do formulário.
 // ===================================================
 const SUPABASE_URL = "https://jfpqiwdhbumltbmuvbyn.supabase.co";
 const SUPABASE_CHAVE = "sb_publishable_lHvKk9Mypn0qfP8A5JVk8Q_w-EXmPaX";
 
-// Roda na fase de captura, ANTES de js/parceiros.js limpar o formulário.
-document.addEventListener(
-  "submit",
-  (evento) => {
-    const form = evento.target;
-    if (!form || form.id !== "formParceiro") return;
+// Devolve true só quando o banco confirma que guardou.
+async function salvarParceiro(registro) {
+  const controle = new AbortController();
+  const limite = setTimeout(() => controle.abort(), 12000);
 
-    const dados = new FormData(form);
-    const texto = (nome, max) => String(dados.get(nome) || "").trim().slice(0, max);
-    const interesses = dados.getAll("interesse");
-    const nome = texto("nome", 120);
-    const contato = texto("contato", 120);
-    const estado = texto("estado", 40);
-    const cidade = texto("cidade", 80);
-
-    // mesmas regras do formulário: sem isso nada é enviado
-    if (!nome || !contato || !estado || !cidade || interesses.length === 0) return;
-
-    const registro = { nome, contato, estado, cidade, interesses };
-
-    fetch(SUPABASE_URL + "/rest/v1/site_parceiros", {
+  try {
+    const resposta = await fetch(SUPABASE_URL + "/rest/v1/site_parceiros", {
       method: "POST",
       headers: {
         apikey: SUPABASE_CHAVE,
@@ -33,12 +19,16 @@ document.addEventListener(
         Prefer: "return=minimal",
       },
       body: JSON.stringify(registro),
-      keepalive: true,
-    })
-      .then((r) => {
-        if (!r.ok) console.warn("Cadastro não foi guardado no banco:", r.status);
-      })
-      .catch((e) => console.warn("Cadastro não foi guardado no banco:", e.message));
-  },
-  true,
-);
+      keepalive: true, // termina o envio mesmo se o WhatsApp abrir por cima
+      signal: controle.signal,
+    });
+    if (!resposta.ok)
+      console.warn("Cadastro não foi guardado no banco:", resposta.status);
+    return resposta.ok;
+  } catch (erro) {
+    console.warn("Cadastro não foi guardado no banco:", erro.message);
+    return false;
+  } finally {
+    clearTimeout(limite);
+  }
+}

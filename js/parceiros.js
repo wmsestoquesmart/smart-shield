@@ -55,6 +55,22 @@ const estados = [
 const selectEstado = document.querySelector("#estado");
 const selectCidade = document.querySelector("#cidade");
 
+// campo que entra no lugar da lista quando o IBGE não responde
+const cidadeDigitada = document.createElement("input");
+cidadeDigitada.type = "text";
+cidadeDigitada.id = "cidade";
+cidadeDigitada.name = "cidade";
+cidadeDigitada.placeholder = "Digite sua cidade";
+cidadeDigitada.minLength = 2;
+cidadeDigitada.maxLength = 80;
+cidadeDigitada.required = true;
+
+function mostrarListaDeCidades(texto) {
+  if (cidadeDigitada.isConnected) cidadeDigitada.replaceWith(selectCidade);
+  selectCidade.innerHTML = `<option value="" disabled selected>${texto}</option>`;
+  selectCidade.disabled = true;
+}
+
 if (selectEstado && selectCidade) {
   estados.forEach((estado) => {
     const opcao = document.createElement("option");
@@ -65,16 +81,20 @@ if (selectEstado && selectCidade) {
 
   selectEstado.addEventListener("change", async () => {
     const uf = selectEstado.value;
-    selectCidade.disabled = true;
-    selectCidade.innerHTML = `<option value="" disabled selected>Carregando cidades...</option>`;
+    mostrarListaDeCidades("Carregando cidades...");
+
+    const controle = new AbortController();
+    const limite = setTimeout(() => controle.abort(), 8000);
 
     try {
       const resposta = await fetch(
         `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios`,
+        { signal: controle.signal },
       );
       if (!resposta.ok) throw new Error("Falha na API do IBGE");
 
       const cidades = await resposta.json();
+      if (selectEstado.value !== uf) return; // trocou de estado enquanto carregava
       selectCidade.innerHTML = `<option value="" disabled selected>Selecione a cidade</option>`;
 
       cidades.forEach((cidade) => {
@@ -87,7 +107,11 @@ if (selectEstado && selectCidade) {
       selectCidade.disabled = false;
     } catch (erro) {
       console.error("Erro ao buscar cidades:", erro);
-      selectCidade.innerHTML = `<option value="" disabled selected>Não foi possível carregar as cidades</option>`;
+      if (selectEstado.value !== uf) return;
+      cidadeDigitada.value = "";
+      selectCidade.replaceWith(cidadeDigitada);
+    } finally {
+      clearTimeout(limite);
     }
   });
 }
@@ -97,27 +121,65 @@ const checkboxesInteresse = document.querySelectorAll(
   'input[name="interesse"]',
 );
 
-// envio do formulário (por enquanto via WhatsApp, sem banco de dados ainda)
+// envio do formulário: guarda no banco (js/parceiros-supabase.js) e abre o WhatsApp
 const formParceiro = document.querySelector("#formParceiro");
 const formAviso = document.querySelector("#formAviso");
 
+// e-mail, ou telefone com DDD (com ou sem o 55 na frente)
+function contatoValido(contato) {
+  if (contato.includes("@")) return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contato);
+  if (/[^\d\s()+.-]/.test(contato)) return false;
+  return /^(55)?[1-9][1-9]\d{8,9}$/.test(contato.replace(/\D/g, ""));
+}
+
+function avisar(texto, tipo, whatsappUrl) {
+  formAviso.textContent = texto;
+  formAviso.className = `form-aviso ${tipo}`;
+  if (!whatsappUrl) return;
+
+  const link = document.createElement("a");
+  link.href = whatsappUrl;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "Enviar pelo WhatsApp";
+  formAviso.append(link);
+}
+
 if (formParceiro) {
-  formParceiro.addEventListener("submit", (e) => {
+  const botaoEnviar = formParceiro.querySelector(".btn-enviar");
+
+  formParceiro.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (botaoEnviar.disabled) return;
 
     const nome = document.querySelector("#nome")?.value.trim() || "";
     const contato = document.querySelector("#contato")?.value.trim() || "";
     const estado = selectEstado?.value || "";
-    const cidade = selectCidade?.value || "";
+    const cidade = document.querySelector("#cidade")?.value.trim() || "";
 
     const interesses = Array.from(checkboxesInteresse)
       .filter((c) => c.checked)
       .map((c) => c.value);
 
     if (!nome || !contato || !estado || !cidade || interesses.length === 0) {
-      formAviso.textContent =
-        "Preencha nome, contato, estado, cidade e selecione ao menos uma opção de interesse.";
-      formAviso.className = "form-aviso erro";
+      avisar(
+        "Preencha nome, contato, estado, cidade e selecione ao menos uma opção de interesse.",
+        "erro",
+      );
+      return;
+    }
+
+    if (nome.length < 2 || cidade.length < 2) {
+      avisar("Confira o nome e a cidade: um deles está incompleto.", "erro");
+      return;
+    }
+
+    if (!contatoValido(contato)) {
+      avisar(
+        "Confira o contato: digite um telefone com DDD, como (44) 99999-9999, ou um e-mail.",
+        "erro",
+      );
+      document.querySelector("#contato").focus();
       return;
     }
 
@@ -137,15 +199,32 @@ if (formParceiro) {
 
     const whatsappUrl = `https://wa.me/554499485216?text=${mensagem}`;
 
-    window.open(whatsappUrl, "_blank");
+    // o WhatsApp abre já no clique; depois da espera o navegador bloquearia
+    const envio = salvarParceiro({ nome, contato, estado, cidade, interesses });
+    const abriu = window.open(whatsappUrl, "_blank");
 
-    formAviso.textContent =
-      "Cadastro enviado via WhatsApp. Nossa equipe entrará em contato em breve.";
+    botaoEnviar.disabled = true;
+    avisar("Enviando cadastro...", "");
+    const guardou = await envio;
+    botaoEnviar.disabled = false;
 
-    formAviso.className = "form-aviso sucesso";
+    // sem confirmação do banco, os dados continuam no formulário
+    if (!guardou) {
+      avisar(
+        "Não conseguimos registrar seu cadastro. Mande seus dados para nossa equipe por aqui:",
+        "erro",
+        whatsappUrl,
+      );
+      return;
+    }
+
+    avisar(
+      "Cadastro recebido! Nossa equipe entrará em contato em breve.",
+      "sucesso",
+      abriu ? null : whatsappUrl,
+    );
 
     formParceiro.reset();
-    selectCidade.innerHTML = `<option value="" disabled selected>Selecione o estado primeiro</option>`;
-    selectCidade.disabled = true;
+    mostrarListaDeCidades("Selecione o estado primeiro");
   });
 }

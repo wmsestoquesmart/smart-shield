@@ -287,6 +287,18 @@
   color: #4eff8a;
 }
 
+.form-aviso a {
+  display: block;
+  margin-top: 10px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.btn-enviar:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 /* FAQ */
 
 .faq {
@@ -319,6 +331,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
+  text-align: left;
   background: none;
   border: none;
   color: #fff;
