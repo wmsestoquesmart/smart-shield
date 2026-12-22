@@ -37,6 +37,9 @@ aoCarregar(() => {
     `Olá! Vim pelo site da Smart Shield e gostaria de mais informações sobre ${produto.nome}.`,
   );
   const whatsappLink = `https://wa.me/554499485216?text=${mensagem}`;
+  document
+    .querySelectorAll(".letreiro-zap")
+    .forEach((link) => (link.href = whatsappLink));
 
   // estrutura do html individual
   const container = document.querySelector("#produto-container");

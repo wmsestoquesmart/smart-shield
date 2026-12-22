@@ -1,6 +1,6 @@
-// Rodapés de parceiros e do catálogo (css/rodapes.css).
+// Rodapés de parceiros, catálogo, produto e privacidade (css/rodapes.css).
 (function () {
-  const rodape = document.querySelector(".rodape-balcao, .rodape-corte");
+  const rodape = document.querySelector(".rodape-balcao, .rodape-corte, .rodape-letreiro");
   if (!rodape) return;
 
   // a opção em que o mouse ou o teclado está fica acesa e troca a foto
@@ -41,7 +41,7 @@
     ocupado = false;
     const r = rodape.getBoundingClientRect();
     const vh = innerHeight;
-    document.body.classList.toggle("rodape-aberto", r.top < vh * 0.55);
+    document.body.classList.toggle("rodape-aberto", r.top < Math.max(vh * 0.55, vh - r.height * 0.6));
     if (!corte) return;
     // vai até o fim da página: câmera e contorno só fecham na última rolagem
     const chegou = r.bottom <= vh + 1;

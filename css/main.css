@@ -342,16 +342,37 @@ nav a:hover {
   position: relative;
 }
 
+.dropdown > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.menu-seta {
+  width: 10px;
+  height: 7px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition: transform 0.45s var(--suave);
+}
+
+.dropdown:hover > .menu-seta,
+.dropdown:hover > a .menu-seta,
+.dropdown:focus-within > a .menu-seta {
+  transform: rotate(180deg);
+}
+
 .dropdown-menu {
   position: absolute;
-  left: 0;
-  top: 50px;
-  background: #161616;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-  border-radius: 10px;
-  padding: 0px 0;
-  min-width: 100px;
+  right: -104px;
+  top: 58px;
+  width: 296px;
+  padding: 8px;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+  border-radius: 20px;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-8px);
@@ -366,10 +387,10 @@ nav a:hover {
 .dropdown-menu::before {
   content: "";
   position: absolute;
-  top: -32px;
+  top: -40px;
   left: 0;
   right: 0;
-  height: 32px;
+  height: 40px;
 }
 
 .menu {
@@ -378,12 +399,128 @@ nav a:hover {
   gap: 25px;
 }
 
+.dropdown-direita {
+  right: -22px;
+}
+
 .dropdown-menu a {
-  display: block;
-  padding: 12px 20px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 12px 9px 9px;
+  border-radius: 13px;
   color: white;
   text-decoration: none;
-  list-style: none;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu a:focus-visible {
+  background: #232323;
+}
+
+.dropdown-menu a:focus-visible {
+  outline: 2px solid #ff4e00;
+  outline-offset: -2px;
+}
+
+.dropdown-menu img,
+.dropdown-menu i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 4px;
+  border-radius: 11px;
+  background: #232323;
+  object-fit: contain;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    transform 0.5s var(--suave);
+}
+
+.dropdown-menu a:hover img {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.dropdown-menu a:hover i {
+  background: #ff4e00;
+  color: #0a0a0a;
+}
+
+.dropdown-menu i svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dropdown-menu b,
+.dropdown-menu small {
+  display: block;
+}
+
+.dropdown-menu b {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.dropdown-menu small {
+  margin-top: 2px;
+  color: #9b9b9b;
+  font-size: 13px;
+}
+
+.dropdown-menu .dropdown-tudo {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dropdown-menu .dropdown-tudo a {
+  justify-content: center;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.dropdown-menu .dropdown-tudo a:hover {
+  background: #ff4e00;
+  color: #0a0a0a;
+}
+
+/* os itens entram um logo após o outro */
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  .dropdown-menu > li {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition:
+      opacity 0.3s,
+      transform 0.5s var(--suave);
+  }
+
+  .dropdown:hover > .dropdown-menu > li,
+  .dropdown:focus-within > .dropdown-menu > li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .dropdown-menu > li:nth-child(2) {
+    transition-delay: 0.04s;
+  }
+
+  .dropdown-menu > li:nth-child(3) {
+    transition-delay: 0.08s;
+  }
+
+  .dropdown-menu > li:nth-child(4) {
+    transition-delay: 0.12s;
+  }
 }
 
 .dropdown:hover > .dropdown-menu,
@@ -396,7 +533,14 @@ nav a:hover {
 .dropdown a {
   color: white;
   text-decoration: none;
-  transition: 0.3s;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.dropdown:hover > a,
+.dropdown:focus-within > a {
+  color: #ff4e00;
 }
 
 #produtos {
@@ -521,7 +665,26 @@ nav a:hover {
     box-shadow: none;
     transform: none;
     transition: max-height 0.4s var(--suave);
-    padding-left: 14px;
+    width: 100%;
+    padding: 0;
+  }
+
+  /* no celular, Catálogo vai direto para a página */
+  .menu > .dropdown > a[href="catalogo.html"] .menu-seta {
+    display: none;
+  }
+
+  .menu > .dropdown > a {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .dropdown:hover > a .menu-seta {
+    transform: none;
+  }
+
+  .dropdown.open > a .menu-seta {
+    transform: rotate(180deg);
   }
 
   .dropdown-menu::before {
@@ -529,11 +692,11 @@ nav a:hover {
   }
 
   .dropdown.open .dropdown-menu {
-    max-height: 180px;
+    max-height: 230px;
   }
 
   .dropdown-menu a {
-    padding: 10px 20px;
+    padding: 8px 4px;
   }
 }
 
