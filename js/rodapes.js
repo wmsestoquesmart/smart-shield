@@ -43,10 +43,11 @@
     const vh = innerHeight;
     document.body.classList.toggle("rodape-aberto", r.top < vh * 0.55);
     if (!corte) return;
-    // fecha o contorno um pouco antes do fim da página
-    const p = parado ? 1 : clamp((vh * 0.82 - r.top) / (r.height - vh * 0.18 - 40));
-    const camera = clamp(p / 0.35);
-    const volta = clamp((p - 0.08) / 0.92);
+    // vai até o fim da página: câmera e contorno só fecham na última rolagem
+    const chegou = r.bottom <= vh + 1;
+    const p = parado || chegou ? 1 : clamp((vh * 0.9 - r.top) / (r.height - vh * 0.1));
+    const camera = p;
+    const volta = p;
     recortes.forEach((el) => (el.style.strokeDashoffset = 1 - camera));
     feito.style.strokeDashoffset = total * (1 - volta);
     const ponta = feito.getPointAtLength(total * volta);

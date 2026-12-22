@@ -114,6 +114,17 @@ aoCarregar(() => {
   );
   searchInput?.addEventListener("input", atualizar);
 
+  // portas do topo: filtram e levam até os produtos
+  document.querySelectorAll(".porta").forEach((porta) =>
+    porta.addEventListener("click", () => {
+      if (searchInput) searchInput.value = "";
+      filtrarProdutos(porta.dataset.filter);
+      document.querySelector("#produtos").scrollIntoView({
+        behavior: semMovimento.matches ? "instant" : "smooth",
+      });
+    }),
+  );
+
   const pedida = new URLSearchParams(window.location.search).get("categoria");
   if (pedida) {
     filtrarProdutos(pedida);
