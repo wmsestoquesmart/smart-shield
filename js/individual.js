@@ -49,10 +49,6 @@ aoCarregar(() => {
         <h1>${esc(produto.nome)}</h1>
         <p>${esc(produto.subtitulo)}</p>
         <a class="produto-botao" href="${whatsappLink}" target="_blank" rel="noopener">Ver disponibilidade</a>
-        <dl>
-            <div><dt>Pedido mínimo</dt><dd>Não tem</dd></div>
-            <div><dt>Pagamento</dt><dd>PIX ou cartão em até 6x sem juros</dd></div>
-        </dl>
     </div>
 </section>
 

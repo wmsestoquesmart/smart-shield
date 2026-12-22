@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="css/main.css?v=5">
 <link rel="stylesheet" href="css/rodapes.css?v=2" />
 <link rel="stylesheet" href="css/cards.css?v=5">
-<link rel="stylesheet" href="css/catalogo.css?v=7">
+<link rel="stylesheet" href="css/catalogo.css?v=8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="imagens/fav.png">
 </head>
@@ -139,38 +139,49 @@
         </div>
 
 </section>
-    <!-- pesquisa -->
-
-
-    <!-- categorias -->
+    <!-- busca, categorias e tipos -->
 <section class="categories-section">
 
-    <div class="categories" id="produtos">
-        <button class="category active " data-filter="all">
-            Todos
-        </button>
+    <div class="filtros" id="produtos">
+        <div class="filtros-topo">
+            <div class="busca" role="search">
+                <label for="search-products">Buscar no catálogo</label>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.500 15.500 5 5" /></svg>
+                <input type="search" id="search-products" class="search-products"
+                    placeholder="Buscar por nome ou tipo" autocomplete="off" spellcheck="false" enterkeyhint="search">
+                <button type="button" class="busca-limpar" aria-label="Limpar busca" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+                </button>
+            </div>
 
-        <button class="category" data-filter="peliculas">
-            Películas
-        </button>
+            <div class="categories" role="group" aria-label="Categorias">
+                <button type="button" class="category active" data-filter="all" aria-pressed="true">Todos</button>
+                <button type="button" class="category" data-filter="peliculas" aria-pressed="false">Películas</button>
+                <button type="button" class="category" data-filter="maquinas" aria-pressed="false">Máquinas</button>
+                <button type="button" class="category" data-filter="acessorios" aria-pressed="false">Acessórios</button>
+                <i class="aba-linha" aria-hidden="true"></i>
+            </div>
+        </div>
 
-        <button class="category" data-filter="maquinas">
-            Máquinas
-        </button>
-
-        <button class="category" data-filter="acessorios">
-            Acessórios
-        </button>
-
-            <input
-    type="text"
-    id="search-products"
-    placeholder="Pesquisar produtos..."
-    class="search-products">
+        <div class="filtros-base">
+            <!-- tipos de película (js/catalogo.js) -->
+            <div class="tipos" role="group" aria-label="Tipo de película"></div>
+            <p class="filtros-resumo" role="status"></p>
+            <button type="button" class="filtros-limpar" hidden>Limpar filtros</button>
+        </div>
     </div>
 
     <div id="lista-produtos" class="products-grid">
         <!-- cards -->
+    </div>
+
+    <div class="sem-resultado" hidden>
+        <h2></h2>
+        <p></p>
+        <div>
+            <button type="button" class="vazio-todos"></button>
+            <a class="vazio-zap" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
+        </div>
     </div>
 </section>
 
@@ -256,6 +267,6 @@
 <script src="js/cards.js?v=4"></script>
 <script src="js/produtos.js"></script>
 <script src="js/produtos-db.js"></script>
-<script src="js/catalogo.js?v=4"></script>
+<script src="js/catalogo.js?v=5"></script>
 
 </body>

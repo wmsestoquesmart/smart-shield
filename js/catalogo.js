@@ -1,3 +1,113 @@
+// ---------- busca ----------
+
+const simplificar = (texto) =>
+  String(texto ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+
+// "foscas" e "fosco" viram a mesma palavra
+const raiz = (palavra) =>
+  palavra.length > 3 ? palavra.replace(/s$/, "").replace(/[ao]$/, "") : palavra;
+
+const LIGACOES = new Set(["a", "o", "as", "os", "e", "de", "da", "do", "das", "dos", "com", "em", "para", "pra", "por"]);
+
+const palavras = (texto) =>
+  simplificar(texto)
+    .replace(/(\d)\s+ml\b/g, "$1ml")
+    .split(/[^a-z0-9]+/)
+    .filter((palavra) => palavra && !LIGACOES.has(palavra))
+    .map(raiz);
+
+// outros jeitos de pedir a mesma coisa
+const SINONIMOS = [
+  [/pelicula/, "protetor"],
+  [/privacidade/, "anti espiao antiespiao"],
+  [/fosc/, "matte antirreflexo"],
+  [/transparente/, "hd"],
+  [/maquina/, "plotter cortadora corte"],
+  [/limpa/, "limpeza limpador spray"],
+];
+
+// a loja vende, mas ainda não estão no catálogo; ao cadastrar, a busca já acha sozinha
+const FORA_DO_SITE = ["espatul", "carregador", "font"];
+const vendeForaDoSite = (busca) =>
+  palavras(busca).some(
+    (termo) =>
+      termo.length > 3 &&
+      FORA_DO_SITE.some((nome) => nome.startsWith(termo) || termo.startsWith(nome)),
+  );
+
+// letras de diferença entre duas palavras
+function distancia(a, b) {
+  let linha = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const nova = [i];
+    for (let j = 1; j <= b.length; j++) {
+      nova[j] = Math.min(
+        linha[j] + 1,
+        nova[j - 1] + 1,
+        linha[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+    }
+    linha = nova;
+  }
+  return linha[b.length];
+}
+
+const pareceNome = (termo, palavra) =>
+  palavra.startsWith(termo) || (termo.length > 3 && palavra.includes(termo));
+const pareceTexto = (termo, palavra) =>
+  palavra === termo || (termo.length > 3 && palavra.startsWith(termo));
+const pareceErro = (termo, palavra) =>
+  termo.length > 3 && distancia(termo, palavra) <= (termo.length > 7 ? 2 : 1);
+
+function indexar(produto) {
+  const tipos = tiposDe(produto).map((tipo) => tipo.nome);
+  const nome = [produto.nome, produto.badge, produto.categoria, ...tipos].join(" ");
+  const extras = SINONIMOS.filter(([regra]) => regra.test(simplificar(nome)));
+  return {
+    nome: palavras([nome, ...extras.map(([, outros]) => outros)].join(" ")),
+    texto: palavras(`${produto.descricao} ${produto.subtitulo}`),
+  };
+}
+
+// procura no nome; sem nada, na descrição; sem nada, aceita erro de digitação
+function buscar(itens, busca) {
+  const termos = palavras(busca);
+  if (!termos.length) return new Set(itens);
+
+  const noNome = (item, termo) => item.nome.some((p) => pareceNome(termo, p));
+  const noTexto = (item, termo) => item.texto.some((p) => pareceTexto(termo, p));
+  const comErro = (item, termo) => item.nome.some((p) => pareceErro(termo, p));
+  const tentativas = [
+    noNome,
+    (item, termo) => noNome(item, termo) || noTexto(item, termo),
+    (item, termo) => noNome(item, termo) || comErro(item, termo),
+  ];
+  for (const combina of tentativas) {
+    const achados = itens.filter((item) => termos.every((termo) => combina(item, termo)));
+    if (achados.length) return new Set(achados);
+  }
+  return new Set();
+}
+
+// ---------- tipos de película: saem do nome e dos textos do produto ----------
+
+const textoDe = (produto) =>
+  simplificar(`${produto.nome} ${produto.descricao} ${produto.subtitulo}`);
+const TIPOS = [
+  { id: "fosca", nome: "Fosca", vale: (p) => /fosc/.test(simplificar(p.nome)) },
+  { id: "transparente", nome: "Transparente", vale: (p) => /transparen/.test(textoDe(p)) },
+  { id: "privacidade", nome: "Privacidade", vale: (p) => /privacidade/.test(textoDe(p)) },
+  { id: "traseira", nome: "Traseira", vale: (p) => /traseir/.test(textoDe(p)) },
+  { id: "uv", nome: "UV", vale: (p) => /\buv\b/.test(simplificar(p.nome)) },
+];
+const tiposDe = (produto) =>
+  produto.categoria === "peliculas" ? TIPOS.filter((tipo) => tipo.vale(produto)) : [];
+
+// ---------- página ----------
+
 aoCarregar(() => {
   // parte que cria os cards
   const grid = document.querySelector(".products-grid");
@@ -15,42 +125,152 @@ aoCarregar(() => {
     `;
   }
 
-  // pesquisa e categoria funcionam juntas
-  const categoryButtons = [...document.querySelectorAll(".category")];
-  const searchInput = document.querySelector("#search-products");
+  const itens = produtos.map((produto, i) => ({
+    card: cards[i],
+    categoria: produto.categoria,
+    tipos: tiposDe(produto).map((tipo) => tipo.id),
+    ...indexar(produto),
+  }));
+
+  const abas = [...document.querySelectorAll(".category")];
+  const areaAbas = document.querySelector(".categories");
+  const linha = document.querySelector(".aba-linha");
+  const areaTipos = document.querySelector(".tipos");
+  const campo = document.querySelector("#search-products");
+  const limparBusca = document.querySelector(".busca-limpar");
+  const limparTudo = document.querySelector(".filtros-limpar");
+  const resumo = document.querySelector(".filtros-resumo");
+  const vazio = document.querySelector(".sem-resultado");
+  const verTodos = vazio.querySelector(".vazio-todos");
   const semMovimento = matchMedia("(prefers-reduced-motion: reduce)");
-  let categoria = "all";
   let saidas = [];
   let vez = 0;
 
-  const vazio = document.createElement("p");
-  vazio.className = "sem-resultado";
-  vazio.setAttribute("role", "status");
-  grid.after(vazio);
+  // o que está escolhido fica no endereço: dá para voltar e para compartilhar
+  const endereco = new URLSearchParams(window.location.search);
+  const pedida = endereco.get("categoria");
+  let categoria = abas.some((aba) => aba.dataset.filter === pedida) ? pedida : "all";
+  let tipos = new Set(
+    (endereco.get("tipo") || "")
+      .split(",")
+      .filter((id) => TIPOS.some((tipo) => tipo.id === id)),
+  );
+  campo.value = endereco.get("busca") || "";
+  const veioComFiltro = categoria !== "all" || tipos.size > 0 || campo.value !== "";
 
-  const simplificar = (texto) =>
-    texto
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .trim();
-
-  const escondido = (card) => card.style.display === "none";
-
-  function combina(card) {
-    const termo = simplificar(searchInput?.value || "");
-    return (
-      (categoria === "all" || card.dataset.category === categoria) &&
-      simplificar(card.querySelector("h3").textContent).includes(termo)
+  function guardarEndereco() {
+    const novo = new URLSearchParams(window.location.search);
+    const por = (chave, valor) => (valor ? novo.set(chave, valor) : novo.delete(chave));
+    por("categoria", categoria === "all" ? "" : categoria);
+    por("tipo", [...tipos].join(","));
+    por("busca", campo.value.trim());
+    const texto = novo.toString();
+    history.replaceState(
+      history.state,
+      "",
+      window.location.pathname + (texto ? `?${texto}` : "") + window.location.hash,
     );
   }
 
-  // quem sai some primeiro; quem fica desliza até o lugar novo
-  async function atualizar() {
-    const minha = ++vez;
-    const animar = !semMovimento.matches;
-    const saindo = cards.filter((card) => !escondido(card) && !combina(card));
+  // totais ao lado de cada categoria
+  abas.forEach((aba) => aba.append(document.createElement("span")));
 
+  const botoesTipo = TIPOS.filter((tipo) =>
+    itens.some((item) => item.tipos.includes(tipo.id)),
+  ).map((tipo) => {
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "tipo";
+    botao.dataset.tipo = tipo.id;
+    botao.textContent = tipo.nome;
+    botao.addEventListener("click", () => {
+      tipos.has(tipo.id) ? tipos.delete(tipo.id) : tipos.add(tipo.id);
+      atualizar();
+    });
+    areaTipos.append(botao);
+    return botao;
+  });
+
+  const naCategoria = (item, qual = categoria) => qual === "all" || item.categoria === qual;
+  const nosTipos = (item, quais = tipos) => [...quais].every((id) => item.tipos.includes(id));
+  const escondido = (card) => card.style.display === "none";
+
+  function moverLinha() {
+    const ativa = abas.find((aba) => aba.dataset.filter === categoria);
+    linha.style.setProperty("--x", `${ativa.offsetLeft}px`);
+    linha.style.setProperty("--l", `${ativa.offsetWidth}px`);
+  }
+
+  function pintarAbas(achados) {
+    abas.forEach((aba) => {
+      const ativa = aba.dataset.filter === categoria;
+      aba.classList.toggle("active", ativa);
+      aba.setAttribute("aria-pressed", ativa);
+      aba.lastElementChild.textContent = [...achados].filter((item) =>
+        naCategoria(item, aba.dataset.filter),
+      ).length;
+    });
+    moverLinha();
+    limparBusca.hidden = !campo.value;
+  }
+
+  // muda a altura da área, então só roda depois de medir os cards
+  function pintarResto(achados, visiveis) {
+    botoesTipo.forEach((botao) => {
+      const id = botao.dataset.tipo;
+      const ligado = tipos.has(id);
+      botao.setAttribute("aria-pressed", ligado);
+      botao.disabled =
+        !ligado &&
+        ![...achados].some((item) => naCategoria(item) && nosTipos(item, [...tipos, id]));
+    });
+    areaTipos.hidden = botoesTipo.every((botao) => botao.disabled);
+
+    const total = visiveis.length;
+    resumo.textContent = `${total} ${total === 1 ? "produto" : "produtos"}`;
+    limparTudo.hidden = categoria === "all" && !tipos.size && !campo.value.trim();
+
+    vazio.hidden = total > 0;
+    if (total) return;
+    const busca = campo.value.trim();
+    const vendemos = !achados.size && vendeForaDoSite(busca);
+    vazio.querySelector("h2").textContent = vendemos
+      ? "Esse a gente tem."
+      : busca
+      ? `Nada com “${busca}” ${achados.size ? "neste filtro." : "no catálogo."}`
+      : "Nada neste filtro.";
+    vazio.querySelector("p").textContent = achados.size
+      ? "Mas encontramos em outra parte do catálogo."
+      : vendemos
+      ? "Ainda não está no catálogo do site. Peça modelos e preço pelo WhatsApp."
+      : "Pode ser que a gente tenha e ainda não esteja no site. Pergunte para a nossa equipe.";
+    verTodos.hidden = !achados.size;
+    verTodos.textContent =
+      achados.size === 1 ? "Ver o produto encontrado" : `Ver os ${achados.size} encontrados`;
+    const mensagem = vendemos
+      ? `Olá! Vim pelo site e quero saber sobre "${busca}".`
+      : busca
+      ? `Olá! Procurei por "${busca}" no catálogo do site e não encontrei. Vocês têm?`
+      : "Olá! Vim pelo catálogo do site e gostaria de ajuda para encontrar um produto.";
+    vazio.querySelector(".vazio-zap").href =
+      `https://wa.me/554499485216?text=${encodeURIComponent(mensagem)}`;
+  }
+
+  // quem sai some primeiro; quem fica desliza até o lugar novo
+  async function atualizar({ animado = true } = {}) {
+    const minha = ++vez;
+    const animar = animado && !semMovimento.matches;
+    if (!naCategoria({ categoria: "peliculas" })) tipos.clear();
+    const achados = buscar(itens, campo.value);
+    const ficam = new Set(
+      [...achados]
+        .filter((item) => naCategoria(item) && nosTipos(item))
+        .map((item) => item.card),
+    );
+    pintarAbas(achados);
+    guardarEndereco();
+
+    const saindo = cards.filter((card) => !escondido(card) && !ficam.has(card));
     if (animar && saindo.length) {
       saindo.forEach((card) =>
         saidas.push(
@@ -75,14 +295,12 @@ aoCarregar(() => {
         .filter((animacao) => animacao.id === "filtro")
         .forEach((animacao) => animacao.cancel()),
     );
-    cards.forEach((card) => (card.style.display = combina(card) ? "" : "none"));
+    cards.forEach((card) => (card.style.display = ficam.has(card) ? "" : "none"));
     saidas.forEach((animacao) => animacao.cancel());
     saidas = [];
 
     const visiveis = cards.filter((card) => !escondido(card));
-    vazio.textContent = visiveis.length
-      ? ""
-      : "Nenhum produto encontrado. Tente outro nome ou categoria.";
+    pintarResto(achados, visiveis);
     if (!animar) return;
 
     visiveis.forEach((card) => {
@@ -101,36 +319,72 @@ aoCarregar(() => {
     });
   }
 
-  function filtrarProdutos(filtro) {
-    categoria = filtro;
-    categoryButtons.forEach((btn) =>
-      btn.classList.toggle("active", btn.dataset.filter === filtro),
-    );
-    atualizar();
+  function irParaProdutos() {
+    document.querySelector("#produtos").scrollIntoView({
+      behavior: semMovimento.matches ? "instant" : "smooth",
+    });
   }
 
-  categoryButtons.forEach((button) =>
-    button.addEventListener("click", () => filtrarProdutos(button.dataset.filter)),
+  abas.forEach((aba) =>
+    aba.addEventListener("click", () => {
+      categoria = aba.dataset.filter;
+      // no celular, traz a categoria escolhida para dentro da tela
+      areaAbas.scrollTo({
+        left: aba.offsetLeft - (areaAbas.clientWidth - aba.offsetWidth) / 2,
+        behavior: semMovimento.matches ? "instant" : "smooth",
+      });
+      atualizar();
+    }),
   );
-  searchInput?.addEventListener("input", atualizar);
+
+  campo.addEventListener("input", () => atualizar());
+  campo.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") campo.blur(); // fecha o teclado do celular
+    if (e.key === "Escape" && campo.value) {
+      e.preventDefault();
+      campo.value = "";
+      atualizar();
+    }
+  });
+  limparBusca.addEventListener("click", () => {
+    campo.value = "";
+    campo.focus();
+    atualizar();
+  });
+
+  limparTudo.addEventListener("click", () => {
+    categoria = "all";
+    tipos.clear();
+    campo.value = "";
+    abas[0].focus({ preventScroll: true }); // este botão some
+    atualizar();
+  });
+
+  verTodos.addEventListener("click", () => {
+    categoria = "all";
+    tipos.clear();
+    abas[0].focus({ preventScroll: true });
+    atualizar();
+  });
 
   // portas do topo: filtram e levam até os produtos
   document.querySelectorAll(".porta").forEach((porta) =>
     porta.addEventListener("click", () => {
-      if (searchInput) searchInput.value = "";
-      filtrarProdutos(porta.dataset.filter);
-      document.querySelector("#produtos").scrollIntoView({
-        behavior: semMovimento.matches ? "instant" : "smooth",
-      });
+      campo.value = "";
+      tipos.clear();
+      categoria = porta.dataset.filter;
+      atualizar();
+      irParaProdutos();
     }),
   );
 
-  const pedida = new URLSearchParams(window.location.search).get("categoria");
-  if (pedida) {
-    filtrarProdutos(pedida);
+  // a linha acompanha quando a fonte carrega ou a tela muda
+  const medidor = new ResizeObserver(moverLinha);
+  abas.forEach((aba) => medidor.observe(aba));
 
-    document.querySelector("#produtos").scrollIntoView({
-      behavior: "smooth",
-    });
-  }
+  atualizar({ animado: false });
+
+  // voltando da página do produto, a pessoa continua onde estava
+  const chegada = performance.getEntriesByType("navigation")[0]?.type;
+  if (veioComFiltro && chegada === "navigate") irParaProdutos();
 });
