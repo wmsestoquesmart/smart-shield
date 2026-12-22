@@ -113,10 +113,41 @@
   mask-image: linear-gradient(#000 71%, transparent 74%);
 }
 
+/* tapete atrás e os dois limpa telas na frente */
 .porta-acessorios img {
-  top: 4%;
-  left: -49%;
-  width: 198%;
+  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.5));
+}
+
+.porta-acessorios img:nth-child(1) {
+  top: 3%;
+  left: 6%;
+  width: 88%;
+}
+
+.porta-acessorios img:nth-child(2) {
+  top: 45%;
+  left: 24%;
+  width: 90%;
+  rotate: 7deg;
+}
+
+.porta-acessorios img:nth-child(3) {
+  top: 32%;
+  left: -26%;
+  width: 118%;
+  rotate: -5deg;
+}
+
+.porta-acessorios:hover img:nth-child(1) {
+  transform: translate(2%, -3%);
+}
+
+.porta-acessorios:hover img:nth-child(2) {
+  transform: translate(4%, 1%);
+}
+
+.porta-acessorios:hover img:nth-child(3) {
+  transform: translate(-2%, 2%);
 }
 
 .porta span {
