@@ -73,7 +73,7 @@ const produtos = [
     badge: "PREMIUM",
     badgeClass: "badge-premium",
     pagina: "./individual.html?id=japonesa",
-    imagem: "./imagens/produtos/japonesa-caixa.webp",
+    imagem: "./imagens/produtos/japonesa.webp",
     classe: "img-japonesa",
     cta: {
       titulo:
@@ -136,7 +136,7 @@ const produtos = [
     badge: "FOSCA",
     badgeClass: "badge-comum",
     pagina: "./individual.html?id=basicfosco",
-    imagem: "./imagens/produtos/basicfosco-caixa.webp",
+    imagem: "./imagens/produtos/basicfosco.webp",
     classe: "img-basicfosco",
     cta: {
       titulo:
@@ -200,7 +200,7 @@ const produtos = [
     badge: "ESSENCIAL",
     badgeClass: "badge-comum",
     pagina: "./individual.html?id=basichd",
-    imagem: "./imagens/produtos/basichd-caixa.webp",
+    imagem: "./imagens/produtos/basichd.webp",
     classe: "img-basichd",
     cta: {
       titulo:
@@ -283,7 +283,7 @@ const produtos = [
     badge: "GRIP FOSCO",
     badgeClass: "badge-destaque",
     pagina: "./individual.html?id=neofosco",
-    imagem: "./imagens/produtos/neogripfosco-caixa.webp",
+    imagem: "./imagens/produtos/neogripfosco.webp",
     classe: "img-neogripfosco",
     cta: {
       titulo:
@@ -359,7 +359,7 @@ const produtos = [
     badge: "EXCLUSIVA",
     badgeClass: "badge-destaque",
     pagina: "./individual.html?id=golden",
-    imagem: "./imagens/produtos/golden-caixa.webp",
+    imagem: "./imagens/produtos/golden.webp",
     classe: "img-golden",
     cta: {
       titulo:
@@ -423,7 +423,7 @@ const produtos = [
     badge: "ANTIREFLEXO",
     badgeClass: "badge-comum",
     pagina: "./individual.html?id=uvfosca",
-    imagem: "./imagens/produtos/uvfosca-caixa.webp",
+    imagem: "./imagens/produtos/uvfosca.webp",
     classe: "img-uvfosca",
     cta: {
       titulo:
@@ -487,7 +487,7 @@ const produtos = [
     badge: "CRISTALINA",
     badgeClass: "badge-comum",
     pagina: "./individual.html?id=uvhd",
-    imagem: "./imagens/produtos/uvhd-caixa.webp",
+    imagem: "./imagens/produtos/uvhd.webp",
     classe: "img-uvfosca",
     cta: {
       titulo:
@@ -552,7 +552,7 @@ const produtos = [
     badge: "PRIVACIDADE",
     badgeClass: "badge-comum",
     pagina: "./individual.html?id=uvprivlisa",
-    imagem: "./imagens/produtos/uvprivlisa-caixa.webp",
+    imagem: "./imagens/produtos/uvprivlisa.webp",
     classe: "img-uvprivlisa",
     cta: {
       titulo:
@@ -621,7 +621,7 @@ const produtos = [
     badge: "PRIVACIDADE",
     badgeClass: "badge-comum",
     pagina: "./individual.html?id=uvprivfosca",
-    imagem: "./imagens/produtos/uvprivfosca-caixa.webp",
+    imagem: "./imagens/produtos/uvprivfosca.webp",
     classe: "img-uvprivfosca",
     cta: {
       titulo:
