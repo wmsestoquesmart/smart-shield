@@ -25,7 +25,12 @@ const SINONIMOS = [
   [/privacidade/, "anti espiao antiespiao"],
   [/fosc/, "matte antirreflexo"],
   [/transparente/, "hd"],
-  [/maquina/, "plotter cortadora corte"],
+  [/maquina de recorte/, "plotter cortadora corte"],
+  [/cura uv/, "estufa lampada luz"],
+  [/anti-blue/, "antiblue luz azul"],
+  [/macbook/, "notebook"],
+  [/tablet/, "ipad"],
+  [/impressao/, "foto personalizada"],
   [/limpa telas/, "limpeza limpador spray"],
   [/flanela/, "pano"],
   [/espatula/, "rodo aplicador"],
@@ -66,7 +71,9 @@ const pareceErro = (termo, palavra) =>
   termo.length > 3 && distancia(termo, palavra) <= (termo.length > 7 ? 2 : 1);
 
 function indexar(produto) {
-  const tipos = tiposDe(produto).map((tipo) => tipo.nome);
+  const tipos = tiposDe(produto)
+    .filter((tipo) => !tipo.soFiltro) // "macbook" não pode trazer os tablets
+    .map((tipo) => tipo.nome);
   const nome = [produto.nome, produto.badge, produto.categoria, ...tipos].join(" ");
   const extras = SINONIMOS.filter(([regra]) => regra.test(simplificar(nome)));
   return {
@@ -100,11 +107,12 @@ function buscar(itens, busca) {
 const textoDe = (produto) =>
   simplificar(`${produto.nome} ${produto.descricao} ${produto.subtitulo}`);
 const TIPOS = [
-  { id: "fosca", nome: "Fosca", vale: (p) => /fosc/.test(simplificar(p.nome)) },
+  { id: "fosca", nome: "Fosca", vale: (p) => /fosc|matte/.test(simplificar(p.nome)) },
   { id: "transparente", nome: "Transparente", vale: (p) => /transparen/.test(textoDe(p)) },
   { id: "privacidade", nome: "Privacidade", vale: (p) => /privacidade/.test(textoDe(p)) },
   { id: "traseira", nome: "Traseira", vale: (p) => /traseir/.test(textoDe(p)) },
   { id: "uv", nome: "UV", vale: (p) => /\buv\b/.test(simplificar(p.nome)) },
+  { id: "tela-grande", nome: "Tablet e MacBook", soFiltro: true, vale: (p) => /tablet|macbook/.test(simplificar(p.nome)) },
 ];
 const tiposDe = (produto) =>
   produto.categoria === "peliculas" ? TIPOS.filter((tipo) => tipo.vale(produto)) : [];

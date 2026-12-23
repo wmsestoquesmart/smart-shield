@@ -364,6 +364,7 @@ html {
 
 .filtros-base {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 20px;
   min-height: 44px;

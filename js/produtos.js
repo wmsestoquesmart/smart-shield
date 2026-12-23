@@ -679,6 +679,593 @@ const produtos = [
   },
 
   {
+    "id": "fortis-transparente",
+    "nome": "Película Japonesa TPU Transparente",
+    "descricao": "Tecnologia japonesa com precisão no acabamento e máxima durabilidade.",
+    "subtitulo": "Película Fortis transparente em TPU de 0,35 mm, a versão transparente da linha japonesa, com proteção premium e alta resistência.",
+    "categoria": "peliculas",
+    "badge": "PREMIUM",
+    "badgeClass": "badge-premium",
+    "pagina": "./individual.html?id=fortis-transparente",
+    "imagem": "./imagens/produtos/fortis-transparente.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Leve a tecnologia japonesa para a proteção dos seus clientes.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Tecnologia Japonesa",
+        "texto": "TPU premium com precisão no acabamento e alta durabilidade."
+      },
+      {
+        "titulo": "Alta Espessura",
+        "texto": "São 0,35 mm de proteção, em folhas de 180 x 120 mm."
+      },
+      {
+        "titulo": "Toque Suave",
+        "texto": "Superfície agradável ao deslizar os dedos, com cobertura completa da tela."
+      },
+      {
+        "titulo": "Resistente a Riscos e Impactos",
+        "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "cromatica",
+    "nome": "Película Cromática",
+    "descricao": "Acabamento iridescente com tecnologia autorreparável.",
+    "subtitulo": "Película em TPU iridescente, que muda de cor conforme a luz, com proteção premium e tecnologia autorreparável.",
+    "categoria": "peliculas",
+    "badge": "IRIDESCENTE",
+    "badgeClass": "badge-destaque",
+    "pagina": "./individual.html?id=cromatica",
+    "imagem": "./imagens/produtos/cromatica.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Ofereça um acabamento que chama a atenção no balcão.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "TPU Iridescente",
+        "texto": "As cores mudam conforme a luz e o ângulo, para um visual exclusivo."
+      },
+      {
+        "titulo": "Autorreparável",
+        "texto": "O material se recupera de marcas leves do uso diário."
+      },
+      {
+        "titulo": "Resistente a Impactos",
+        "texto": "Proteção premium para o aparelho no dia a dia."
+      },
+      {
+        "titulo": "190 x 120 mm",
+        "texto": "Folha com espessura de 0,16 mm, para recortar na medida do aparelho."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "coreana",
+    "nome": "Película Coreana Transparente",
+    "descricao": "Tecnologia premium coreana com transparência e toque suave.",
+    "subtitulo": "Película transparente em TPU com tecnologia premium coreana, para proteger a tela e manter a aparência original do aparelho.",
+    "categoria": "peliculas",
+    "badge": "TECNOLOGIA COREANA",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=coreana",
+    "imagem": "./imagens/produtos/coreana.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Tenha a linha coreana entre as opções da sua loja.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Tecnologia Coreana",
+        "texto": "TPU premium desenvolvido para unir proteção e transparência."
+      },
+      {
+        "titulo": "Toque Suave",
+        "texto": "Superfície agradável ao deslizar os dedos, com cobertura completa da tela."
+      },
+      {
+        "titulo": "Resistente a Riscos e Impactos",
+        "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
+      },
+      {
+        "titulo": "180 x 120 mm",
+        "texto": "Folha com espessura de 0,16 mm, para recortar na medida do aparelho."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "tpu-hd",
+    "nome": "Película TPU HD",
+    "descricao": "Alta definição e proteção discreta para preservar a aparência original da tela.",
+    "subtitulo": "Película transparente em TPU que protege a tela sem mudar as cores, o brilho e a nitidez da imagem.",
+    "categoria": "peliculas",
+    "badge": "ALTA DEFINIÇÃO",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=tpu-hd",
+    "imagem": "./imagens/produtos/hidrogel-hd.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Proteção transparente para quem quer manter a tela como ela é.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Transparência HD",
+        "texto": "Mantém as cores e a nitidez da tela, com proteção discreta."
+      },
+      {
+        "titulo": "Toque Suave",
+        "texto": "Superfície agradável ao deslizar os dedos, com cobertura completa da tela."
+      },
+      {
+        "titulo": "Resistente a Riscos e Impactos",
+        "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
+      },
+      {
+        "titulo": "180 x 120 mm",
+        "texto": "Folha com espessura de 0,16 mm, para recortar na medida do aparelho."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "tpu-matte",
+    "nome": "Película TPU Matte",
+    "descricao": "Acabamento fosco que reduz reflexos e proporciona um toque mais suave.",
+    "subtitulo": "Película em TPU com acabamento fosco, indicada para quem usa o aparelho em ambientes claros e quer menos marcas de dedo.",
+    "categoria": "peliculas",
+    "badge": "TOQUE FOSCO",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=tpu-matte",
+    "imagem": "./imagens/produtos/hidrogel-fosca.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Mais conforto para usar a tela em qualquer ambiente.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Menos Reflexos",
+        "texto": "O acabamento fosco melhora a visualização em ambientes iluminados."
+      },
+      {
+        "titulo": "Menos Marcas de Dedo",
+        "texto": "A superfície fosca disfarça as impressões digitais do uso diário."
+      },
+      {
+        "titulo": "Resistente a Riscos e Impactos",
+        "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
+      },
+      {
+        "titulo": "180 x 120 mm",
+        "texto": "Folha com espessura de 0,16 mm, para recortar na medida do aparelho."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "tpu-antiblue",
+    "nome": "Película TPU Anti-Blue",
+    "descricao": "Ajuda a reduzir a exposição à luz azul para maior conforto visual.",
+    "subtitulo": "Película em TPU com filtro de luz azul, para quem passa muitas horas na frente da tela.",
+    "categoria": "peliculas",
+    "badge": "FILTRO AZUL",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=tpu-antiblue",
+    "imagem": "./imagens/produtos/antiblue.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Mais conforto visual para quem não larga a tela.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Filtro de Luz Azul",
+        "texto": "Ajuda a reduzir a luz azul emitida pela tela durante o uso prolongado."
+      },
+      {
+        "titulo": "Toque Suave",
+        "texto": "Superfície agradável ao deslizar os dedos, com cobertura completa da tela."
+      },
+      {
+        "titulo": "Resistente a Riscos e Impactos",
+        "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
+      },
+      {
+        "titulo": "180 x 120 mm",
+        "texto": "Folha com espessura de 0,16 mm, para recortar na medida do aparelho."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "neogrip-transparente",
+    "nome": "Película Neogrip Transparente",
+    "descricao": "Maior aderência ao segurar o aparelho, reduzindo o risco de quedas.",
+    "subtitulo": "Película para a traseira do aparelho, em TPU transparente com textura jateada, que dá firmeza na mão e mantém a cor original à mostra.",
+    "categoria": "peliculas",
+    "badge": "ANTIDERRAPANTE",
+    "badgeClass": "badge-destaque",
+    "pagina": "./individual.html?id=neogrip-transparente",
+    "imagem": "./imagens/produtos/neogrip-transparente.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Mais firmeza na mão, sem esconder o aparelho.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Mais Firmeza na Mão",
+        "texto": "A textura jateada melhora a aderência e ajuda a evitar escorregões."
+      },
+      {
+        "titulo": "Alta Fixação",
+        "texto": "Feita para fixar bem também em aparelhos com traseira fosca."
+      },
+      {
+        "titulo": "Resistente a Riscos e Impactos",
+        "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
+      },
+      {
+        "titulo": "180 x 120 mm",
+        "texto": "Folha com espessura de 0,16 mm, para recortar na medida do aparelho."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "pelicula-branca",
+    "nome": "Película Branca para Impressão",
+    "descricao": "Película branca para imprimir fotos e personalizar aparelhos.",
+    "subtitulo": "Película branca feita para impressão, para a sua loja criar peças personalizadas com fotos, nomes e artes do cliente.",
+    "categoria": "peliculas",
+    "badge": "PERSONALIZAÇÃO",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=pelicula-branca",
+    "imagem": "./imagens/produtos/branca.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Transforme a foto do cliente em uma película exclusiva.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Feita para Imprimir",
+        "texto": "Base branca que recebe fotos, nomes e artes personalizadas."
+      },
+      {
+        "titulo": "Mais uma Venda na Loja",
+        "texto": "Personalização para oferecer junto com a proteção do aparelho."
+      },
+      {
+        "titulo": "Resistente a Riscos e Impactos",
+        "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
+      },
+      {
+        "titulo": "180 x 120 mm",
+        "texto": "Folha com espessura de 0,16 mm, para recortar na medida do aparelho."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "epu-privacidade-lisa",
+    "nome": "Película EPU Ultra Privacidade Lisa",
+    "descricao": "Privacidade e tecnologia de regeneração que ajuda a manter a película sempre com ótima aparência.",
+    "subtitulo": "Película em Ultra EPU de 0,25 mm com privacidade e acabamento liso. O material se restaura de marcas leves em até 60 segundos.",
+    "categoria": "peliculas",
+    "badge": "REGENERATIVA",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=epu-privacidade-lisa",
+    "imagem": "./imagens/produtos/epu-lisa.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Privacidade com a tela lisa e uma película que se regenera.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Regeneração em até 60 Segundos",
+        "texto": "O Ultra EPU se restaura das marcas leves do uso diário."
+      },
+      {
+        "titulo": "Contra Olhares Laterais",
+        "texto": "Quem está ao lado enxerga a tela escura. Quem usa o aparelho vê o conteúdo de frente."
+      },
+      {
+        "titulo": "Acabamento Liso",
+        "texto": "Toque liso e imagem nítida para quem olha a tela de frente."
+      },
+      {
+        "titulo": "180 x 120 mm",
+        "texto": "Folha com espessura de 0,25 mm, para recortar na medida do aparelho."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "epu-privacidade-fosca",
+    "nome": "Película EPU Ultra Privacidade Fosca",
+    "descricao": "Acabamento fosco, proteção contra olhares laterais e regeneração para maior durabilidade.",
+    "subtitulo": "Película em Ultra EPU de 0,25 mm com privacidade e acabamento fosco. O material se restaura de marcas leves em até 60 segundos.",
+    "categoria": "peliculas",
+    "badge": "REGENERATIVA",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=epu-privacidade-fosca",
+    "imagem": "./imagens/produtos/epu-fosca.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Privacidade, toque fosco e uma película que se regenera.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Regeneração em até 60 Segundos",
+        "texto": "O Ultra EPU se restaura das marcas leves do uso diário."
+      },
+      {
+        "titulo": "Contra Olhares Laterais",
+        "texto": "Quem está ao lado enxerga a tela escura. Quem usa o aparelho vê o conteúdo de frente."
+      },
+      {
+        "titulo": "Acabamento Fosco",
+        "texto": "Reduz reflexos e disfarça as marcas de dedo."
+      },
+      {
+        "titulo": "180 x 120 mm",
+        "texto": "Folha com espessura de 0,25 mm, para recortar na medida do aparelho."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "tpu-privacidade-lisa",
+    "nome": "Película TPU Privacidade Lisa",
+    "descricao": "Proteção visual eficiente para manter o conteúdo da tela mais reservado.",
+    "subtitulo": "Película de privacidade com acabamento liso, projetada para oferecer proteção visual eficiente e conforto durante o uso.",
+    "categoria": "peliculas",
+    "badge": "PRIVACIDADE",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=tpu-privacidade-lisa",
+    "imagem": "./imagens/produtos/tpu-priv-lisa.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Mais privacidade para usar o aparelho em qualquer lugar.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Contra Olhares Laterais",
+        "texto": "Quem está ao lado enxerga a tela escura. Quem usa o aparelho vê o conteúdo de frente."
+      },
+      {
+        "titulo": "Acabamento Liso",
+        "texto": "Toque liso e imagem nítida para quem olha a tela de frente."
+      },
+      {
+        "titulo": "Resistente a Riscos e Impactos",
+        "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
+      },
+      {
+        "titulo": "180 x 120 mm",
+        "texto": "Folha com espessura de 0,16 mm, para recortar na medida do aparelho."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "tpu-privacidade-fosca",
+    "nome": "Película TPU Privacidade Fosca",
+    "descricao": "Combina privacidade e acabamento fosco para mais conforto visual.",
+    "subtitulo": "Película de privacidade com acabamento fosco, projetada para oferecer proteção visual eficiente e conforto durante o uso.",
+    "categoria": "peliculas",
+    "badge": "PRIVACIDADE FOSCA",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=tpu-privacidade-fosca",
+    "imagem": "./imagens/produtos/tpu-priv-fosca.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Privacidade e toque fosco em uma única película.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Contra Olhares Laterais",
+        "texto": "Quem está ao lado enxerga a tela escura. Quem usa o aparelho vê o conteúdo de frente."
+      },
+      {
+        "titulo": "Acabamento Fosco",
+        "texto": "Reduz reflexos e disfarça as marcas de dedo."
+      },
+      {
+        "titulo": "Resistente a Riscos e Impactos",
+        "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
+      },
+      {
+        "titulo": "180 x 120 mm",
+        "texto": "Folha com espessura de 0,16 mm, para recortar na medida do aparelho."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "tablet-transparente",
+    "nome": "Película Tablet Transparente",
+    "descricao": "Proteção transparente em folha grande para tablets.",
+    "subtitulo": "Película transparente em TPU com folha de 200 x 300 mm, para recortar na medida dos tablets dos seus clientes.",
+    "categoria": "peliculas",
+    "badge": "TABLET",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=tablet-transparente",
+    "imagem": "./imagens/produtos/tablet-hd.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Atenda também quem chega com um tablet na mão.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "200 x 300 mm",
+        "texto": "Folha grande com espessura de 0,16 mm, para cobrir telas de tablets."
+      },
+      {
+        "titulo": "Transparência HD",
+        "texto": "Mantém as cores e a nitidez da tela, com proteção discreta."
+      },
+      {
+        "titulo": "Toque Suave",
+        "texto": "Superfície agradável ao deslizar os dedos, com cobertura completa da tela."
+      },
+      {
+        "titulo": "Resistente a Riscos e Impactos",
+        "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "tablet-fosca",
+    "nome": "Película Tablet Fosca",
+    "descricao": "Acabamento fosco em folha grande para tablets.",
+    "subtitulo": "Película fosca em TPU com folha de 200 x 300 mm, para ler, estudar e trabalhar no tablet com menos reflexos.",
+    "categoria": "peliculas",
+    "badge": "TABLET",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=tablet-fosca",
+    "imagem": "./imagens/produtos/tablet-fosca.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Menos reflexos para quem lê e trabalha no tablet.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "200 x 300 mm",
+        "texto": "Folha grande com espessura de 0,16 mm, para cobrir telas de tablets."
+      },
+      {
+        "titulo": "Menos Reflexos",
+        "texto": "O acabamento fosco melhora a leitura em ambientes iluminados."
+      },
+      {
+        "titulo": "Toque Suave",
+        "texto": "Superfície agradável ao deslizar os dedos, com cobertura completa da tela."
+      },
+      {
+        "titulo": "Resistente a Riscos e Impactos",
+        "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "macbook",
+    "nome": "Película MacBook (Fosca ou Transparente)",
+    "descricao": "Proteção para a tela do MacBook, na versão fosca ou transparente.",
+    "subtitulo": "Película com folha de 360 x 220 mm para telas de MacBook, disponível com acabamento fosco ou transparente.",
+    "categoria": "peliculas",
+    "badge": "NOTEBOOK",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=macbook",
+    "imagem": "./imagens/produtos/macbook.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Leve a proteção Smart Shield também para o MacBook.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "360 x 220 mm",
+        "texto": "Folha com espessura de 0,16 mm, no tamanho das telas de MacBook."
+      },
+      {
+        "titulo": "Fosca ou Transparente",
+        "texto": "Escolha entre menos reflexos ou a imagem original da tela."
+      },
+      {
+        "titulo": "Resistente a Riscos e Impactos",
+        "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "macbook-coreana",
+    "nome": "Película MacBook Coreana Transparente",
+    "descricao": "Tecnologia premium coreana em folha grande para MacBook.",
+    "subtitulo": "Película transparente em TPU com tecnologia premium coreana e folha de 380 x 230 mm, para proteger a tela do MacBook.",
+    "categoria": "peliculas",
+    "badge": "TECNOLOGIA COREANA",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=macbook-coreana",
+    "imagem": "./imagens/produtos/macbook-coreana.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "A linha coreana na medida do MacBook.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "380 x 230 mm",
+        "texto": "Folha com espessura de 0,16 mm, a maior da linha MacBook."
+      },
+      {
+        "titulo": "Tecnologia Coreana",
+        "texto": "TPU premium desenvolvido para unir proteção e transparência."
+      },
+      {
+        "titulo": "Resistente a Riscos e Impactos",
+        "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "macbook-privacidade",
+    "nome": "Película MacBook Privacidade Fosca",
+    "descricao": "Privacidade para trabalhar no MacBook em qualquer lugar.",
+    "subtitulo": "Película de privacidade em TPU com acabamento fosco e folha de 360 x 220 mm, para manter o que está na tela longe dos olhares ao lado.",
+    "categoria": "peliculas",
+    "badge": "PRIVACIDADE",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=macbook-privacidade",
+    "imagem": "./imagens/produtos/macbook-privacidade.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Trabalhe em cafés, aeroportos e reuniões com mais privacidade.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Contra Olhares Laterais",
+        "texto": "Quem está ao lado enxerga a tela escura. Quem usa o aparelho vê o conteúdo de frente."
+      },
+      {
+        "titulo": "360 x 220 mm",
+        "texto": "Folha com espessura de 0,19 mm, no tamanho das telas de MacBook."
+      },
+      {
+        "titulo": "Acabamento Fosco",
+        "texto": "Reduz reflexos e disfarça as marcas de dedo."
+      },
+      {
+        "titulo": "Resistente a Riscos e Impactos",
+        "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
+      }
+    ],
+    "stats": []
+  },
+  {
     id: "maqb",
     destaque: true,
     nome: "Máquina de recorte (bloqueada)",
@@ -1258,6 +1845,99 @@ const produtos = [
       {
         "titulo": "Avanço Deslizante",
         "texto": "O botão lateral avança e recolhe a lâmina com o polegar."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "cura-uv",
+    "nome": "Máquina de Cura UV",
+    "descricao": "Cura uniforme para máxima fixação das películas UV.",
+    "subtitulo": "Estufa a vácuo com luzes ultravioletas para o tratamento e a cura de películas. Trata a cola e fortalece a película.",
+    "categoria": "maquinas",
+    "badge": "CURA UV",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=cura-uv",
+    "imagem": "./imagens/produtos/cura-uv.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Finalize a aplicação das películas UV com mais fixação.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Estufa a Vácuo",
+        "texto": "Trata a película e a cola no mesmo processo."
+      },
+      {
+        "titulo": "Luzes Ultravioletas",
+        "texto": "A cura com luz UV fortalece a película e melhora a fixação."
+      },
+      {
+        "titulo": "Exclusiva para Películas UV",
+        "texto": "Feita para trabalhar com a linha UV da Smart Shield."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "lamina-t300",
+    "nome": "Lâmina de Recorte T-300",
+    "descricao": "Corte preciso para acabamentos limpos e profissionais.",
+    "subtitulo": "Lâmina de reposição para a máquina de recorte de películas, para manter os cortes limpos no dia a dia da loja.",
+    "categoria": "acessorios",
+    "badge": "PRECISÃO",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=lamina-t300",
+    "imagem": "./imagens/produtos/lamina-t300.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Mantenha a sua máquina cortando com precisão.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Corte Preciso",
+        "texto": "Ajuda a manter os recortes limpos e com bom acabamento."
+      },
+      {
+        "titulo": "Uso Exclusivo na Máquina",
+        "texto": "Feita para a máquina de recorte de películas."
+      },
+      {
+        "titulo": "Reposição Simples",
+        "texto": "Tenha uma lâmina reserva para não parar o atendimento."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "lamina-ultra",
+    "nome": "Lâmina de Recorte Ultra",
+    "descricao": "A versão Ultra da lâmina para a máquina de recorte.",
+    "subtitulo": "Lâmina Ultra para a máquina de recorte de películas, para quem corta todos os dias e busca acabamento profissional.",
+    "categoria": "acessorios",
+    "badge": "ULTRA",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=lamina-ultra",
+    "imagem": "./imagens/produtos/lamina-ultra.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Leve a lâmina Ultra para a sua máquina de recorte.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Linha Ultra",
+        "texto": "A versão Ultra entre as lâminas de recorte da Smart Shield."
+      },
+      {
+        "titulo": "Uso Exclusivo na Máquina",
+        "texto": "Feita para a máquina de recorte de películas."
+      },
+      {
+        "titulo": "Acabamento Profissional",
+        "texto": "Para recortes limpos em cada película."
       }
     ],
     "stats": []

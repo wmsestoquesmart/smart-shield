@@ -286,7 +286,8 @@
 }
 
 /* máquina: tapa o furo do recorte atrás do carrinho e o corte seco da sombra */
-.chamada-maquinas img {
+/* só a foto da máquina de recorte: esconde o carrinho e a sombra */
+.chamada-maquinas img[src$="/maq.webp"] {
   width: 42%;
   right: 3%;
   background: linear-gradient(#1a1a1a, #1a1a1a) 45.3% 54.7% / 9.9% 6.2% no-repeat;
@@ -412,7 +413,7 @@
     transform: rotate(4deg);
   }
 
-  .chamada-maquinas img {
+  .chamada-maquinas img[src$="/maq.webp"] {
     width: 100%;
     margin: -34px auto -50px;
   }
