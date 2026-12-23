@@ -2138,3 +2138,19 @@ const produtos = [
     },
     */
 ];
+
+// a mesma ordem do painel, para quando a lista reserva for usada
+const ORDEM_PELICULAS = [
+  "japonesa", "fortis-transparente", "cromatica", "coreana",
+  "uvfosca", "uvhd", "uvprivlisa", "uvprivfosca",
+  "tpu-hd", "tpu-matte", "tpu-antiblue",
+  "neofosco", "neogrip-transparente", "golden", "pelicula-branca",
+  "epu-privacidade-lisa", "epu-privacidade-fosca", "tpu-privacidade-lisa", "tpu-privacidade-fosca",
+  "tablet-transparente", "tablet-fosca", "macbook", "macbook-coreana", "macbook-privacidade",
+  "basicfosco", "basichd",
+];
+const posicaoReserva = ({ id }) => {
+  const i = ORDEM_PELICULAS.indexOf(id);
+  return i < 0 ? ORDEM_PELICULAS.length : i; // máquinas e acessórios vêm depois
+};
+produtos.sort((a, b) => posicaoReserva(a) - posicaoReserva(b));
