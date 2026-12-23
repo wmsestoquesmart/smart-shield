@@ -73,6 +73,7 @@ html {
 /* três caixas inteiras, uma sobre a outra, para caber no formato alto */
 .porta-peliculas img {
   width: 88%;
+  scale: 1.09;
   filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.5));
 }
 

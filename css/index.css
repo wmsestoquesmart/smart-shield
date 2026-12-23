@@ -224,11 +224,19 @@
   left: 26%;
   top: 0;
   width: 48%;
+  scale: 1.14;
   filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.45));
 }
 
 .categoria-peliculas img:nth-child(3) {
   z-index: 1;
+}
+
+/* no celular, o tamanho cheio encostaria no título */
+@media (max-width: 860px) {
+  .categoria-peliculas img {
+    scale: 1;
+  }
 }
 
 .categoria-peliculas.ativa img:nth-child(1) {
