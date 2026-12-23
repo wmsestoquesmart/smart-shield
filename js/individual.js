@@ -46,7 +46,7 @@ aoCarregar(() => {
     </div>
     <div class="produto-texto">
         <span class="produto-selo ${esc(produto.badgeClass)}">${esc(selo.charAt(0).toUpperCase() + selo.slice(1).toLowerCase())}</span>
-        <h1>${esc(produto.nome)}</h1>
+        <h1>${nomeNaTela(produto.nome)}</h1>
         <p>${esc(produto.subtitulo)}</p>
         <a class="produto-botao" href="${whatsappLink}" target="_blank" rel="noopener">Ver disponibilidade</a>
     </div>

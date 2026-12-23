@@ -35,16 +35,11 @@ const SINONIMOS = [
   [/flanela/, "pano"],
   [/espatula/, "rodo aplicador"],
   [/estilete/, "faca lamina"],
+  [/carregador/, "fonte tomada usb"],
+  [/^cabo/, "usb fio"],
+  [/tipo-c/, "type usbc"],
+  [/iphone/, "lightning apple"],
 ];
-
-// a loja vende, mas ainda não estão no catálogo; ao cadastrar, a busca já acha sozinha
-const FORA_DO_SITE = ["espatul", "carregador", "font"];
-const vendeForaDoSite = (busca) =>
-  palavras(busca).some(
-    (termo) =>
-      termo.length > 3 &&
-      FORA_DO_SITE.some((nome) => nome.startsWith(termo) || termo.startsWith(nome)),
-  );
 
 // letras de diferença entre duas palavras
 function distancia(a, b) {
@@ -64,7 +59,9 @@ function distancia(a, b) {
 }
 
 const pareceNome = (termo, palavra) =>
-  palavra.startsWith(termo) || (termo.length > 3 && palavra.includes(termo));
+  /^\d+$/.test(termo)
+    ? parseInt(palavra, 10) === Number(termo) // "2" acha "2 m", mas não "27W"
+    : palavra.startsWith(termo) || (termo.length > 3 && palavra.includes(termo));
 const pareceTexto = (termo, palavra) =>
   palavra === termo || (termo.length > 3 && palavra.startsWith(termo));
 const pareceErro = (termo, palavra) =>
@@ -244,23 +241,16 @@ aoCarregar(() => {
     vazio.hidden = total > 0;
     if (total) return;
     const busca = campo.value.trim();
-    const vendemos = !achados.size && vendeForaDoSite(busca);
-    vazio.querySelector("h2").textContent = vendemos
-      ? "Esse a gente tem."
-      : busca
+    vazio.querySelector("h2").textContent = busca
       ? `Nada com “${busca}” ${achados.size ? "neste filtro." : "no catálogo."}`
       : "Nada neste filtro.";
     vazio.querySelector("p").textContent = achados.size
       ? "Mas encontramos em outra parte do catálogo."
-      : vendemos
-      ? "Ainda não está no catálogo do site. Peça modelos e preço pelo WhatsApp."
       : "Pode ser que a gente tenha e ainda não esteja no site. Pergunte para a nossa equipe.";
     verTodos.hidden = !achados.size;
     verTodos.textContent =
       achados.size === 1 ? "Ver o produto encontrado" : `Ver os ${achados.size} encontrados`;
-    const mensagem = vendemos
-      ? `Olá! Vim pelo site e quero saber sobre "${busca}".`
-      : busca
+    const mensagem = busca
       ? `Olá! Procurei por "${busca}" no catálogo do site e não encontrei. Vocês têm?`
       : "Olá! Vim pelo catálogo do site e gostaria de ajuda para encontrar um produto.";
     vazio.querySelector(".vazio-zap").href =

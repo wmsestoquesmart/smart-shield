@@ -1942,6 +1942,170 @@ const produtos = [
     ],
     "stats": []
   },
+  {
+    "id": "carregador-gan-30w",
+    "nome": "Carregador Super Turbo GaN 30W",
+    "descricao": "Carregamento super rápido, com saídas USB e USB-C.",
+    "subtitulo": "Carregador de tomada de 30W com tecnologia GaN III, que carrega 50% da bateria em até 30 minutos.",
+    "categoria": "acessorios",
+    "badge": "3 ANOS DE GARANTIA",
+    "badgeClass": "badge-destaque",
+    "pagina": "./individual.html?id=carregador-gan-30w",
+    "imagem": "./imagens/produtos/carregador-gan-30w.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Ofereça carregamento super rápido com garantia de 3 anos.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "50% em até 30 Minutos",
+        "texto": "São 30W de potência para um carregamento super rápido."
+      },
+      {
+        "titulo": "USB e USB-C",
+        "texto": "Duas saídas, para usar com cabos novos e antigos."
+      },
+      {
+        "titulo": "GaN III Geração",
+        "texto": "Tecnologia que entrega mais potência em um carregador compacto."
+      },
+      {
+        "titulo": "Tecnologia Antichamas",
+        "texto": "Mais segurança durante o carregamento."
+      },
+      {
+        "titulo": "3 Anos de Garantia",
+        "texto": "Energia garantida por 3 anos."
+      },
+      {
+        "titulo": "Caixa com a Sua Marca",
+        "texto": "Pode ser pedido em caixa personalizada com a marca da sua loja."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "cabo-tipo-c-60w-1m",
+    "nome": "Cabo de Dados Tipo-C 60W 1 Metro",
+    "descricao": "Carga super rápida de 60W em silicone líquido.",
+    "subtitulo": "Cabo de dados Tipo-C de 1 metro, com 60W de potência e construção em silicone líquido.",
+    "categoria": "acessorios",
+    "badge": "1 METRO",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=cabo-tipo-c-60w-1m",
+    "imagem": "./imagens/produtos/cabo-tipoc.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Um cabo resistente para vender junto com o carregador.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "60W de Potência",
+        "texto": "Carga super rápida para celulares e outros aparelhos Tipo-C."
+      },
+      {
+        "titulo": "Silicone Líquido",
+        "texto": "Cabo macio e flexível, com material resistente a chamas."
+      },
+      {
+        "titulo": "Mais de 60 Mil Dobras",
+        "texto": "Testado para aguentar o uso diário na bolsa, no carro e na mesa."
+      },
+      {
+        "titulo": "2 Anos de Garantia",
+        "texto": "Mais segurança para a sua loja e para o seu cliente."
+      },
+      {
+        "titulo": "Caixa com a Sua Marca",
+        "texto": "Pode ser pedido em caixa personalizada com a marca da sua loja."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "cabo-tipo-c-60w-2m",
+    "nome": "Cabo de Dados Tipo-C 60W 2 Metros",
+    "descricao": "Carga super rápida de 60W com 2 metros de alcance.",
+    "subtitulo": "Cabo de dados Tipo-C de 2 metros, com 60W de potência e construção em silicone líquido.",
+    "categoria": "acessorios",
+    "badge": "2 METROS",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=cabo-tipo-c-60w-2m",
+    "imagem": "./imagens/produtos/cabo-tipoc.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Mais alcance para usar o aparelho enquanto carrega.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "2 Metros",
+        "texto": "O dobro do alcance da versão de 1 metro, para carregar longe da tomada."
+      },
+      {
+        "titulo": "60W de Potência",
+        "texto": "Carga super rápida para celulares e outros aparelhos Tipo-C."
+      },
+      {
+        "titulo": "Silicone Líquido",
+        "texto": "Cabo macio e flexível, com material resistente a chamas."
+      },
+      {
+        "titulo": "Mais de 60 Mil Dobras",
+        "texto": "Testado para aguentar o uso diário na bolsa, no carro e na mesa."
+      },
+      {
+        "titulo": "2 Anos de Garantia",
+        "texto": "Mais segurança para a sua loja e para o seu cliente."
+      },
+      {
+        "titulo": "Caixa com a Sua Marca",
+        "texto": "Pode ser pedido em caixa personalizada com a marca da sua loja."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "cabo-iphone-tipo-c-27w",
+    "nome": "Cabo de Dados iPhone/Tipo-C 27W 1 Metro",
+    "descricao": "Carga super rápida de 27W para iPhone, em silicone líquido.",
+    "subtitulo": "Cabo de dados de 1 metro com uma ponta Tipo-C e outra para iPhone, com 27W de potência e construção em silicone líquido.",
+    "categoria": "acessorios",
+    "badge": "1 METRO",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=cabo-iphone-tipo-c-27w",
+    "imagem": "./imagens/produtos/cabo-iphone-tipoc.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Tenha o cabo certo para quem usa iPhone.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "27W de Potência",
+        "texto": "Carga super rápida para iPhone com entrada Lightning."
+      },
+      {
+        "titulo": "Silicone Líquido",
+        "texto": "Cabo macio e flexível, com material resistente a chamas."
+      },
+      {
+        "titulo": "Mais de 60 Mil Dobras",
+        "texto": "Testado para aguentar o uso diário na bolsa, no carro e na mesa."
+      },
+      {
+        "titulo": "2 Anos de Garantia",
+        "texto": "Mais segurança para a sua loja e para o seu cliente."
+      },
+      {
+        "titulo": "Caixa com a Sua Marca",
+        "texto": "Pode ser pedido em caixa personalizada com a marca da sua loja."
+      }
+    ],
+    "stats": []
+  },
   /*
     {
         nome:"Pano de Limpeza",

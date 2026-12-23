@@ -1,4 +1,8 @@
 // card de produto: usado no início, no catálogo e nos relacionados
+// "Tipo-C" e "T-300" não quebram no meio da linha
+const nomeNaTela = (nome) =>
+  esc(nome).replace(/\S*-[A-Z0-9]{1,3}\b/g, '<span style="white-space: nowrap">$&</span>');
+
 function criarCardProduto(produto) {
   const link = `./individual.html?id=${encodeURIComponent(produto.id)}`;
   const selo = String(produto.badge || "").trim();
@@ -17,7 +21,7 @@ function criarCardProduto(produto) {
             <div class="product-info">
                 <div class="product-texto">
                     <span class="product-badge ${esc(produto.badgeClass)}">${esc(selo.charAt(0).toUpperCase() + selo.slice(1).toLowerCase())}</span>
-                    <h3>${esc(produto.nome)}</h3>
+                    <h3>${nomeNaTela(produto.nome)}</h3>
                     <p>${esc(produto.descricao)}</p>
                 </div>
 
