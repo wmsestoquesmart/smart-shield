@@ -1038,18 +1038,18 @@ const produtos = [
     "stats": []
   },
   {
-    "id": "flanela",
-    "nome": "Flanela de Limpeza",
+    "id": "flanela-sem-embalagem",
+    "nome": "Flanela sem Embalagem",
     "descricao": "Limpeza suave que preserva superfícies sem riscos.",
-    "subtitulo": "Flanela Smart Shield para limpar a tela antes da aplicação e finalizar o serviço. Disponível com ou sem embalagem.",
+    "subtitulo": "Flanela Smart Shield avulsa para limpar a tela antes da aplicação e finalizar o serviço.",
     "categoria": "acessorios",
     "badge": "MICROFIBRA",
     "badgeClass": "badge-comum",
-    "pagina": "./individual.html?id=flanela",
-    "imagem": "./imagens/produtos/flanela.webp",
+    "pagina": "./individual.html?id=flanela-sem-embalagem",
+    "imagem": "./imagens/produtos/flanela-solta.webp",
     "classe": "",
     "cta": {
-      "titulo": "Tenha flanelas da marca para usar na bancada e oferecer na loja.",
+      "titulo": "Tenha flanelas da marca sempre à mão na bancada.",
       "botao": "Solicitar Informações"
     },
     "features": [
@@ -1062,8 +1062,43 @@ const produtos = [
         "texto": "Prepara a tela para receber a película e deixa o aparelho limpo na entrega."
       },
       {
-        "titulo": "Com ou Sem Embalagem",
-        "texto": "Com embalagem, fica pronta para vender ou dar de brinde. Sem embalagem, é prática para o uso na bancada."
+        "titulo": "Prática na Bancada",
+        "texto": "Vem sem embalagem, pronta para o uso no dia a dia da loja."
+      },
+      {
+        "titulo": "Marca Smart Shield",
+        "texto": "Logo aplicada na flanela, para o cliente lembrar da sua loja a cada uso."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "flanela",
+    "nome": "Flanela com Embalagem",
+    "descricao": "Flanela embalada, pronta para vender na loja.",
+    "subtitulo": "Flanela Smart Shield em embalagem individual da marca, pronta para expor, vender ou dar de brinde.",
+    "categoria": "acessorios",
+    "badge": "MICROFIBRA",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=flanela",
+    "imagem": "./imagens/produtos/flanela.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Ofereça flanelas embaladas da marca na sua loja.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Limpeza Suave",
+        "texto": "Remove poeira e marcas de dedos da tela sem riscar a superfície."
+      },
+      {
+        "titulo": "Antes e Depois da Aplicação",
+        "texto": "Prepara a tela para receber a película e deixa o aparelho limpo na entrega."
+      },
+      {
+        "titulo": "Pronta para Vender",
+        "texto": "Vem em embalagem laranja da Smart Shield, para expor no balcão ou dar de brinde."
       },
       {
         "titulo": "Marca Smart Shield",
