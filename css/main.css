@@ -357,9 +357,8 @@ nav a:hover {
   transition: transform 0.45s var(--suave);
 }
 
-.dropdown:hover > .menu-seta,
-.dropdown:hover > a .menu-seta,
-.dropdown:focus-within > a .menu-seta {
+/* "open" vem do js/main.js: só um menu fica aberto por vez */
+.dropdown.open > a .menu-seta {
   transform: rotate(180deg);
 }
 
@@ -375,10 +374,11 @@ nav a:hover {
   border-radius: 20px;
   opacity: 0;
   visibility: hidden;
+  pointer-events: none; /* fechando, não rouba o mouse do menu ao lado */
   transform: translateY(-8px);
   transition:
-    opacity 0.3s,
-    visibility 0.3s,
+    opacity 0.2s,
+    visibility 0.2s,
     transform 0.45s var(--suave);
   list-style: none;
 }
@@ -504,29 +504,28 @@ nav a:hover {
       transform 0.5s var(--suave);
   }
 
-  .dropdown:hover > .dropdown-menu > li,
-  .dropdown:focus-within > .dropdown-menu > li {
+  .dropdown.open > .dropdown-menu > li {
     opacity: 1;
     transform: none;
   }
 
-  .dropdown-menu > li:nth-child(2) {
+  .dropdown.open > .dropdown-menu > li:nth-child(2) {
     transition-delay: 0.04s;
   }
 
-  .dropdown-menu > li:nth-child(3) {
+  .dropdown.open > .dropdown-menu > li:nth-child(3) {
     transition-delay: 0.08s;
   }
 
-  .dropdown-menu > li:nth-child(4) {
+  .dropdown.open > .dropdown-menu > li:nth-child(4) {
     transition-delay: 0.12s;
   }
 }
 
-.dropdown:hover > .dropdown-menu,
-.dropdown:focus-within > .dropdown-menu {
+.dropdown.open > .dropdown-menu {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: none;
 }
 
@@ -538,9 +537,15 @@ nav a:hover {
     color 0.3s;
 }
 
-.dropdown:hover > a,
-.dropdown:focus-within > a {
+.dropdown.open > a {
   color: #ff4e00;
+}
+
+/* Contato só abre a lista, não é um link */
+@media (min-width: 861px) {
+  .dropdown > a[href="#"] {
+    cursor: default;
+  }
 }
 
 #produtos {
@@ -658,6 +663,7 @@ nav a:hover {
     position: static;
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     max-height: 0;
     overflow: hidden;
     background: transparent;
@@ -677,14 +683,6 @@ nav a:hover {
   .menu > .dropdown > a {
     display: flex;
     justify-content: space-between;
-  }
-
-  .dropdown:hover > a .menu-seta {
-    transform: none;
-  }
-
-  .dropdown.open > a .menu-seta {
-    transform: rotate(180deg);
   }
 
   .dropdown-menu::before {

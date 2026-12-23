@@ -7,6 +7,11 @@
   margin-top: 35px;
 }
 
+/* os filtros mudam a altura da página: a rolagem não pula junto */
+html {
+  overflow-anchor: none;
+}
+
 /* css da página inteira */
 .products-page {
   display: grid;

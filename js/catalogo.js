@@ -26,7 +26,10 @@ const SINONIMOS = [
   [/fosc/, "matte antirreflexo"],
   [/transparente/, "hd"],
   [/maquina/, "plotter cortadora corte"],
-  [/limpa/, "limpeza limpador spray"],
+  [/limpa telas/, "limpeza limpador spray"],
+  [/flanela/, "pano"],
+  [/espatula/, "rodo aplicador"],
+  [/estilete/, "faca lamina"],
 ];
 
 // a loja vende, mas ainda não estão no catálogo; ao cadastrar, a busca já acha sozinha
@@ -377,6 +380,29 @@ aoCarregar(() => {
       irParaProdutos();
     }),
   );
+
+  // menu do topo: aqui dentro ele filtra sem recarregar a página
+  document
+    .querySelectorAll('.dropdown-menu a[href^="catalogo.html"]')
+    .forEach((link) =>
+      link.addEventListener("click", (e) => {
+        if (!cliqueComum(e)) return;
+        e.preventDefault();
+        campo.value = "";
+        tipos.clear();
+        categoria = new URL(link.href).searchParams.get("categoria") || "all";
+        fecharSuspensos();
+        fecharMenu();
+        atualizar();
+        irParaProdutos();
+      }),
+    );
+  document.addEventListener("recomecar", () => {
+    campo.value = "";
+    tipos.clear();
+    categoria = "all";
+    atualizar({ animado: false });
+  });
 
   // a linha acompanha quando a fonte carrega ou a tela muda
   const medidor = new ResizeObserver(moverLinha);

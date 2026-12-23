@@ -1002,6 +1002,231 @@ const produtos = [
       },
     ],
   },
+  {
+    "id": "tapete-grande",
+    "nome": "Tapete Grande",
+    "descricao": "Mais espaço para trabalhar com a bancada protegida.",
+    "subtitulo": "Uma área ampla para apoiar aparelhos, ferramentas e películas, mantendo a bancada protegida e o atendimento organizado.",
+    "categoria": "acessorios",
+    "badge": "BANCADA",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=tapete-grande",
+    "imagem": "./imagens/produtos/tapeteg.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Monte uma bancada organizada e com a cara da Smart Shield.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Área Ampla",
+        "texto": "Espaço para deixar o aparelho, as ferramentas e a película lado a lado durante a instalação."
+      },
+      {
+        "titulo": "Proteção da Bancada",
+        "texto": "Fica entre o serviço e a mesa, ajudando a evitar riscos e desgastes na superfície."
+      },
+      {
+        "titulo": "Textura em Relevo",
+        "texto": "Desenho em relevo na superfície, com o visual da marca."
+      },
+      {
+        "titulo": "Apresentação Profissional",
+        "texto": "Borda laranja e logo Smart Shield para valorizar o balcão da sua loja."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "flanela",
+    "nome": "Flanela de Limpeza",
+    "descricao": "Limpeza suave que preserva superfícies sem riscos.",
+    "subtitulo": "Flanela Smart Shield para limpar a tela antes da aplicação e finalizar o serviço. Disponível com ou sem embalagem.",
+    "categoria": "acessorios",
+    "badge": "MICROFIBRA",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=flanela",
+    "imagem": "./imagens/produtos/flanela.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Tenha flanelas da marca para usar na bancada e oferecer na loja.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Limpeza Suave",
+        "texto": "Remove poeira e marcas de dedos da tela sem riscar a superfície."
+      },
+      {
+        "titulo": "Antes e Depois da Aplicação",
+        "texto": "Prepara a tela para receber a película e deixa o aparelho limpo na entrega."
+      },
+      {
+        "titulo": "Com ou Sem Embalagem",
+        "texto": "Com embalagem, fica pronta para vender ou dar de brinde. Sem embalagem, é prática para o uso na bancada."
+      },
+      {
+        "titulo": "Marca Smart Shield",
+        "texto": "Logo aplicada na flanela, para o cliente lembrar da sua loja a cada uso."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "espatula-pequena",
+    "nome": "Espátula Pequena",
+    "descricao": "Precisão e controle para aplicações em áreas delicadas.",
+    "subtitulo": "Espátula compacta para assentar a película e conduzir as bolhas para fora, com controle nos cantos e em telas menores.",
+    "categoria": "acessorios",
+    "badge": "INSTALAÇÃO",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=espatula-pequena",
+    "imagem": "./imagens/produtos/espatulap.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Tenha mais controle em cada aplicação de película.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Tamanho Compacto",
+        "texto": "Fácil de manusear em telas menores, cantos e áreas delicadas."
+      },
+      {
+        "titulo": "Borda Macia",
+        "texto": "A faixa macia na ponta desliza sobre a película durante a aplicação."
+      },
+      {
+        "titulo": "Pegada Confortável",
+        "texto": "O formato arredondado acompanha a mão e ajuda a manter a pressão uniforme."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "espatula-grande",
+    "nome": "Espátula Grande",
+    "descricao": "Maior cobertura e eficiência durante a instalação.",
+    "subtitulo": "Espátula larga para cobrir mais área a cada passada, indicada para telas maiores e para quem aplica películas o dia todo.",
+    "categoria": "acessorios",
+    "badge": "PROFISSIONAL",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=espatula-grande",
+    "imagem": "./imagens/produtos/espatulag.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Aplique películas em telas maiores com mais agilidade.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Maior Cobertura",
+        "texto": "A base larga alcança mais área da tela em cada passada."
+      },
+      {
+        "titulo": "Borda Macia",
+        "texto": "A faixa macia na ponta desliza sobre a película durante a aplicação."
+      },
+      {
+        "titulo": "Pressão Uniforme",
+        "texto": "O formato com apoio central ajuda a distribuir a força ao longo da espátula."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "espatula-corinthiana-15",
+    "nome": "Espátula Corinthiana 15 cm",
+    "descricao": "Espátula branca de 15 x 6 cm com borda preta macia.",
+    "subtitulo": "Lâmina reta de 15 x 6 cm com borda preta macia, para assentar a película de ponta a ponta com movimentos firmes.",
+    "categoria": "acessorios",
+    "badge": "15 X 6 CM",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=espatula-corinthiana-15",
+    "imagem": "./imagens/produtos/espatula15.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Leve a corinthiana de 15 cm para a sua bancada.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "15 x 6 cm",
+        "texto": "Medida versátil para o dia a dia de aplicação em celulares."
+      },
+      {
+        "titulo": "Base Reta",
+        "texto": "O contato em linha reta ajuda a conduzir as bolhas para fora da película."
+      },
+      {
+        "titulo": "Borda Macia",
+        "texto": "A faixa preta protege a película do contato direto com a lâmina."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "espatula-corinthiana-30",
+    "nome": "Espátula Corinthiana 30 cm",
+    "descricao": "Espátula branca de 30 x 6 cm para áreas maiores.",
+    "subtitulo": "Lâmina reta de 30 x 6 cm com borda preta macia, para cobrir superfícies maiores em menos passadas.",
+    "categoria": "acessorios",
+    "badge": "30 X 6 CM",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=espatula-corinthiana-30",
+    "imagem": "./imagens/produtos/espatula30.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Leve a corinthiana de 30 cm para os trabalhos maiores.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "30 x 6 cm",
+        "texto": "O dobro do comprimento da versão de 15 cm, para telas e superfícies maiores."
+      },
+      {
+        "titulo": "Menos Passadas",
+        "texto": "A base longa cobre mais área de uma vez e ajuda a manter o acabamento uniforme."
+      },
+      {
+        "titulo": "Borda Macia",
+        "texto": "A faixa preta protege a película do contato direto com a lâmina."
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "estilete",
+    "nome": "Estilete",
+    "descricao": "Cortes e acabamentos precisos na bancada.",
+    "subtitulo": "Estilete com lâmina de ponta fina e trava deslizante, para recortes, ajustes e acabamento no dia a dia da loja.",
+    "categoria": "acessorios",
+    "badge": "CORTE",
+    "badgeClass": "badge-comum",
+    "pagina": "./individual.html?id=estilete",
+    "imagem": "./imagens/produtos/estilete.webp",
+    "classe": "",
+    "cta": {
+      "titulo": "Tenha precisão também nos acabamentos feitos à mão.",
+      "botao": "Solicitar Informações"
+    },
+    "features": [
+      {
+        "titulo": "Ponta Fina",
+        "texto": "A lâmina em ângulo alcança detalhes e cantos com mais precisão."
+      },
+      {
+        "titulo": "Lâmina Segmentada",
+        "texto": "Quando a ponta perde o corte, é só destacar o segmento e continuar."
+      },
+      {
+        "titulo": "Avanço Deslizante",
+        "texto": "O botão lateral avança e recolhe a lâmina com o polegar."
+      }
+    ],
+    "stats": []
+  },
   /*
     {
         nome:"Pano de Limpeza",

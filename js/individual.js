@@ -68,7 +68,7 @@ aoCarregar(() => {
     </ul>
 </section>
 
-<section class="desempenho">
+<section class="desempenho"${produto.stats.length ? "" : " hidden"}>
     <h2>Estatísticas visuais</h2>
     <!-- a lâmina corta cada linha até o valor -->
     <ul role="list">
