@@ -19,20 +19,18 @@ html {
 }
 
 /* troca de página sem piscar */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
+@view-transition {
+  navigation: auto;
+}
 
-  header {
-    view-transition-name: menu;
-  }
+header {
+  view-transition-name: menu;
+}
 
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation-duration: 0.35s;
-  }
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.35s;
 }
 
 /* barra de rolagem (js/rolagem.js) */
@@ -495,7 +493,7 @@ nav a:hover {
 }
 
 /* os itens entram um logo após o outro */
-@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 861px) {
   .dropdown-menu > li {
     opacity: 0;
     transform: translateY(-10px);
@@ -787,14 +785,5 @@ nav a:hover {
     bottom: 14px;
     width: calc(100vw - 98px);
     padding: 16px 18px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .aviso-privacidade,
-  .back-to-top,
-  .dropdown-menu,
-  header nav {
-    transition: none;
   }
 }

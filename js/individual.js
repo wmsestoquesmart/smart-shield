@@ -117,30 +117,28 @@ aoCarregar(() => {
 
   // estatísticas: linha, lâmina e número andam juntos quando aparecem
   const linhas = [...container.querySelectorAll(".corte-linha-item")];
-  if (!menosMovimento.matches) {
-    const mostrar = (linha, valor) => {
-      linha.style.setProperty("--v", valor.toFixed(2));
-      linha.querySelector("b").textContent = `${Math.round(valor)}%`;
-    };
-    linhas.forEach((linha) => mostrar(linha, 0));
-    const aoAparecer = new IntersectionObserver(
-      (entradas) =>
-        entradas.forEach(({ isIntersecting, target }) => {
-          if (!isIntersecting) return;
-          aoAparecer.unobserve(target);
-          const final = Number(target.dataset.valor);
-          const inicio = performance.now();
-          const andar = (agora) => {
-            const t = Math.min(1, Math.max(0, (agora - inicio) / 1600));
-            mostrar(target, final * (1 - (1 - t) ** 3));
-            if (t < 1) requestAnimationFrame(andar);
-          };
-          requestAnimationFrame(andar);
-        }),
-      { threshold: 0.6 },
-    );
-    linhas.forEach((linha) => aoAparecer.observe(linha));
-  }
+  const mostrar = (linha, valor) => {
+    linha.style.setProperty("--v", valor.toFixed(2));
+    linha.querySelector("b").textContent = `${Math.round(valor)}%`;
+  };
+  linhas.forEach((linha) => mostrar(linha, 0));
+  const aoAparecer = new IntersectionObserver(
+    (entradas) =>
+      entradas.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        aoAparecer.unobserve(target);
+        const final = Number(target.dataset.valor);
+        const inicio = performance.now();
+        const andar = (agora) => {
+          const t = Math.min(1, Math.max(0, (agora - inicio) / 1600));
+          mostrar(target, final * (1 - (1 - t) ** 3));
+          if (t < 1) requestAnimationFrame(andar);
+        };
+        requestAnimationFrame(andar);
+      }),
+    { threshold: 0.6 },
+  );
+  linhas.forEach((linha) => aoAparecer.observe(linha));
 
   // identificar os produtos relacionados
   const categoriasRelacionadas = produto.relacionadosCategorias || [

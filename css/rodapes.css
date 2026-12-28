@@ -511,12 +511,3 @@
     margin-top: 28px;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .balcao a::after,
-  .balcao svg,
-  .balcao-acao,
-  .balcao-fotos > div {
-    transition: none;
-  }
-}

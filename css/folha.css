@@ -1,5 +1,5 @@
 /* Rodapé da home: fica embaixo da página, que se abre como uma folha.
-   Sem js (ou com "reduzir movimento") ele só vem depois dos passos. */
+   Sem js (ou sem placa de vídeo) ele só vem depois dos passos. */
 .folha-verso {
   position: fixed;
   inset: 0;

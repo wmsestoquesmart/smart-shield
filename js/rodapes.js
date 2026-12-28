@@ -21,7 +21,6 @@
   const feito = corte?.querySelector(".corte-feito");
   const lamina = corte?.querySelector(".corte-lamina");
   const recortes = corte ? [...corte.querySelectorAll(".corte-camera path, .corte-camera circle")] : [];
-  const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clamp = (v) => Math.min(1, Math.max(0, v));
   let total = 0;
 
@@ -45,7 +44,7 @@
     if (!corte) return;
     // vai até o fim da página: câmera e contorno só fecham na última rolagem
     const chegou = r.bottom <= vh + 1;
-    const p = parado || chegou ? 1 : clamp((vh * 0.9 - r.top) / (r.height - vh * 0.1));
+    const p = chegou ? 1 : clamp((vh * 0.9 - r.top) / (r.height - vh * 0.1));
     const camera = p;
     const volta = p;
     recortes.forEach((el) => (el.style.strokeDashoffset = 1 - camera));

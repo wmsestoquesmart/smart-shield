@@ -80,15 +80,13 @@
 }
 
 /* as caixas sobem de trás da máquina quando a página abre */
-@media (prefers-reduced-motion: no-preference) {
-  .kit-caixa-1,
-  .kit-caixa-2 {
-    animation: kit-subir 1.1s 0.25s var(--suave) backwards;
-  }
+.kit-caixa-1,
+.kit-caixa-2 {
+  animation: kit-subir 1.1s 0.25s var(--suave) backwards;
+}
 
-  .kit-caixa-2 {
-    animation-delay: 0.4s;
-  }
+.kit-caixa-2 {
+  animation-delay: 0.4s;
 }
 
 @keyframes kit-subir {
@@ -1074,18 +1072,6 @@
   border-color: #ff4e4e;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .lista-painel {
-    transition: none;
-  }
-
-  .lista-botao::after,
-  .checkbox-opcao input,
-  .checkbox-opcao input::before {
-    transition: none;
-  }
-}
-
 .btn-enviar {
   border: none;
   background: #ff4e00;
@@ -1316,15 +1302,6 @@
   color: #c4c4c4;
   font-size: 18px;
   line-height: 1.6;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .faq-item::after,
-  .faq-answer,
-  .faq-question span,
-  .faq-question span::after {
-    transition: none;
-  }
 }
 
 /* responsivo */

@@ -150,7 +150,6 @@ aoCarregar(() => {
   const resumo = document.querySelector(".filtros-resumo");
   const vazio = document.querySelector(".sem-resultado");
   const verTodos = vazio.querySelector(".vazio-todos");
-  const semMovimento = matchMedia("(prefers-reduced-motion: reduce)");
   let saidas = [];
   let vez = 0;
 
@@ -260,7 +259,6 @@ aoCarregar(() => {
   // quem sai some primeiro; quem fica desliza até o lugar novo
   async function atualizar({ animado = true } = {}) {
     const minha = ++vez;
-    const animar = animado && !semMovimento.matches;
     if (!naCategoria({ categoria: "peliculas" })) tipos.clear();
     const achados = buscar(itens, campo.value);
     const ficam = new Set(
@@ -272,7 +270,7 @@ aoCarregar(() => {
     guardarEndereco();
 
     const saindo = cards.filter((card) => !escondido(card) && !ficam.has(card));
-    if (animar && saindo.length) {
+    if (animado && saindo.length) {
       saindo.forEach((card) =>
         saidas.push(
           card.animate(
@@ -302,7 +300,7 @@ aoCarregar(() => {
 
     const visiveis = cards.filter((card) => !escondido(card));
     pintarResto(achados, visiveis);
-    if (!animar) return;
+    if (!animado) return;
 
     visiveis.forEach((card) => {
       const de = antes.get(card);
@@ -322,7 +320,7 @@ aoCarregar(() => {
 
   function irParaProdutos() {
     document.querySelector("#produtos").scrollIntoView({
-      behavior: semMovimento.matches ? "instant" : "smooth",
+      behavior: "smooth",
     });
   }
 
@@ -332,7 +330,7 @@ aoCarregar(() => {
       // no celular, traz a categoria escolhida para dentro da tela
       areaAbas.scrollTo({
         left: aba.offsetLeft - (areaAbas.clientWidth - aba.offsetWidth) / 2,
-        behavior: semMovimento.matches ? "instant" : "smooth",
+        behavior: "smooth",
       });
       atualizar();
     }),

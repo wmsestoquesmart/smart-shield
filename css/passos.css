@@ -457,7 +457,11 @@
   margin-bottom: 0;
 }
 .passos-trilho.passos-fixa {
-  margin: 110px 0 90px;
+  margin: 110px 0 0;
+}
+/* sem a folha, o rodapé comum vem depois da escada */
+.passos-trilho.passos-fixa:not(.folha-viva) > .folha-pagina {
+  margin-bottom: 90px;
 }
 .passos-trilho.passos-fixa .passos-passo,
 .passos-trilho.passos-fixa .passos-chegada {

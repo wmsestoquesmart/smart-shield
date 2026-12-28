@@ -31,6 +31,7 @@
   let fixa = false; // passos desenhados com a tela parada
   let folha = false; // rodapé revelado pela folha
   let altura = 0; // da página que vira folha
+  let topo = 0; // onde a escada para na tela
   let trechoPassos = 0;
   let trechoFolha = 1;
   let ocupado = false;
@@ -42,12 +43,20 @@
     larguraMedida = innerWidth;
     alturaMedida = vh;
     trilho.classList.remove("passos-fixa", "folha-viva");
+    secao.style.zoom = "";
+    pagina.style.height = "";
     // em tela muito baixa o rodapé não caberia inteiro: aí ele só vem depois
     folha = !!desenharFolha && !falhou && rodape.offsetHeight <= vh;
-    fixa = folha && innerWidth >= 1000 && secao.offsetHeight + 120 <= vh;
+    // a escada se desenha mesmo sem a folha (computador sem placa de vídeo);
+    // em tela baixa (notebook) ela encolhe o necessário para caber inteira
+    const natural = secao.offsetHeight;
+    const escala = Math.min(1, (vh - (vh < 640 ? 100 : 120)) / natural);
+    fixa = innerWidth >= 1000 && (escala === 1 || (escala >= 0.64 && CSS.supports("zoom", "0.8")));
     if (fixa) {
-      const topo = Math.max(90, Math.round((vh - secao.offsetHeight) / 2));
-      trilho.style.setProperty("--topo", topo + "px");
+      topo = Math.max(vh < 640 ? 84 : 90, Math.round((vh - natural * escala) / 2));
+      if (escala < 1) secao.style.zoom = escala.toFixed(3);
+      // o zoom também encolhe a margem: por isso a divisão
+      trilho.style.setProperty("--topo", topo / escala + "px");
     }
     trilho.classList.toggle("folha-viva", folha);
     trilho.classList.toggle("passos-fixa", fixa);
@@ -61,6 +70,10 @@
     } else {
       trilho.style.height = "";
       desenharFolha?.(0, 0);
+      if (fixa) {
+        trechoPassos = Math.round(vh * 1.7);
+        pagina.style.height = Math.round(natural * escala) + trechoPassos + "px";
+      }
     }
     atualizar();
   }
@@ -70,7 +83,7 @@
 
   function atualizar() {
     ocupado = false;
-    const y = folha ? andado() : 0;
+    const y = folha ? andado() : topo - trilho.getBoundingClientRect().top;
     if (fixa) {
       const p = clamp(y / trechoPassos);
       itens.forEach((el, i) => {

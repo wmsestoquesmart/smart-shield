@@ -120,14 +120,12 @@ document.querySelectorAll('.menu > li > a:not([href="#"])').forEach((link) =>
 
 // entrada suave: cada elemento aparece uma vez só
 const SUAVE = "cubic-bezier(0.22, 1, 0.36, 1)";
-const menosMovimento = matchMedia("(prefers-reduced-motion: reduce)");
 const observador = new IntersectionObserver(
   (entradas) => {
     entradas.forEach(({ isIntersecting, target }) => {
       if (!isIntersecting) return;
       observador.unobserve(target);
       target.classList.add("show");
-      if (menosMovimento.matches) return;
       const deLado = target.classList.contains("revealX");
       target.animate(
         [

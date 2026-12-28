@@ -8,7 +8,6 @@
   if (!guia || !feito || !lamina) return;
 
   const PARTES = ["nome", "contato", "estado", "cidade", "interesse"];
-  const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let total = 0;
   let atual = 0;
   let destino = 0;
@@ -36,7 +35,7 @@
   function andar() {
     quadro = 0;
     atual += (destino - atual) * 0.09;
-    if (parado || Math.abs(destino - atual) < 0.001) atual = destino;
+    if (Math.abs(destino - atual) < 0.001) atual = destino;
     desenhar();
     if (atual !== destino) quadro = requestAnimationFrame(andar);
   }

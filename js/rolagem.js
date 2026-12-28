@@ -1,10 +1,11 @@
 // ===================================================
 // Rolagem que desliza (mouse) e barra personalizada.
 // No toque, o celular já faz as duas coisas sozinho.
+// O site anima mesmo com as animações do Windows desligadas
+// (pedido da Smart Shield), por isso nada aqui consulta essa opção.
 // ===================================================
 (function () {
   const raiz = document.documentElement;
-  const semMovimento = matchMedia("(prefers-reduced-motion: reduce)");
   const comMouse = matchMedia("(hover: hover) and (pointer: fine)");
   const maximo = () => raiz.scrollHeight - innerHeight;
   const limitar = (y) => Math.max(0, Math.min(y, maximo()));
@@ -47,8 +48,7 @@
 
   // usado pela logo e pelo botão de voltar ao topo
   window.irParaTopo = () => {
-    if (semMovimento.matches) scrollTo({ top: 0, behavior: "instant" });
-    else if (comMouse.matches) deslizarAte(0, 220);
+    if (comMouse.matches) deslizarAte(0, 220);
     else scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -61,18 +61,11 @@
     return false;
   }
 
-  // o final da home é animado pela rolagem: ali ela desliza sempre,
-  // senão a animação anda aos saltos com as animações do Windows desligadas
-  function noFinalDaHome() {
-    const area = document.querySelector(".passos-viva")?.getBoundingClientRect();
-    return !!area && area.top < innerHeight && area.bottom > 0;
-  }
-
   addEventListener(
     "wheel",
     (e) => {
       if (e.defaultPrevented || e.ctrlKey || e.shiftKey || !e.deltaY) return;
-      if (!comMouse.matches || (semMovimento.matches && !noFinalDaHome())) return;
+      if (!comMouse.matches) return;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       if (temRolagemPropria(e.target)) return;
       e.preventDefault();
