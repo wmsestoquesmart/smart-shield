@@ -480,12 +480,3 @@
 .passos-trilho.passos-fixa .passos-topo {
   opacity: 1;
 }
-@media (prefers-reduced-motion: reduce) {
-  .passos,
-  .passos-botao {
-    transition: none;
-  }
-  .passos-botao:hover {
-    transform: none;
-  }
-}

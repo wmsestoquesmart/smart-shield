@@ -61,11 +61,18 @@
     return false;
   }
 
+  // o final da home é animado pela rolagem: ali ela desliza sempre,
+  // senão a animação anda aos saltos com as animações do Windows desligadas
+  function noFinalDaHome() {
+    const area = document.querySelector(".passos-viva")?.getBoundingClientRect();
+    return !!area && area.top < innerHeight && area.bottom > 0;
+  }
+
   addEventListener(
     "wheel",
     (e) => {
       if (e.defaultPrevented || e.ctrlKey || e.shiftKey || !e.deltaY) return;
-      if (semMovimento.matches || !comMouse.matches) return;
+      if (!comMouse.matches || (semMovimento.matches && !noFinalDaHome())) return;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       if (temRolagemPropria(e.target)) return;
       e.preventDefault();

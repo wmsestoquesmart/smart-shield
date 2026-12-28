@@ -12,9 +12,8 @@
   const itens = [...trilho.querySelectorAll(".passos-passo, .passos-chegada")];
   if (!secao || !pagina || !verso || !rodape || !itens.length) return;
 
-  const reduzido = matchMedia("(prefers-reduced-motion: reduce)");
-  if (reduzido.matches) return; // sem movimento: tudo já aparece, um embaixo do outro
-
+  // roda mesmo com as animações do Windows desligadas (pedido da Smart Shield):
+  // quem comanda o movimento é a própria rolagem
   trilho.classList.add("passos-viva");
   let falhou = false;
   const desenharFolha = window.criarFolha(pagina, verso, () => {
