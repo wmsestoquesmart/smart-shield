@@ -164,53 +164,26 @@
   outline-offset: 4px;
 }
 
-@media (min-width: 1000px) {
-  /* tapa a fresta de meio pixel entre um degrau e outro */
-  .passos-p1,
-  .passos-p2 {
-    margin-right: -1px;
-  }
-  .passos-passo.passos-p1::after,
-  .passos-passo.passos-p2::after {
-    right: calc(var(--linha) * -1 + 1px);
-  }
-  /* curva que liga um degrau ao próximo */
-  .passos-passo::after {
-    content: "";
-    position: absolute;
-    right: calc(var(--linha) * -1);
-    bottom: 100%;
-    z-index: 1;
-    width: var(--r);
-    height: var(--r);
-    background: radial-gradient(
-      circle at 0 0,
-      transparent calc(var(--r) - var(--linha) - 0.5px),
-      var(--laranja) calc(var(--r) - var(--linha)) calc(var(--r) - 0.5px),
-      var(--piso) var(--r)
-    );
-  }
-  .passos-p2::before,
-  .passos-p3::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: calc(var(--linha) * -1);
-    width: var(--r);
-    height: calc(var(--degrau) - var(--r) + var(--linha) + 1px);
-    border: solid var(--laranja);
-    border-width: var(--linha) 0 0 var(--linha);
-    border-top-left-radius: var(--r);
-  }
-  /* a última curva encosta no bloco laranja */
-  .passos-p3::after {
-    right: 0;
-    background: radial-gradient(
-      circle at 0 0,
-      transparent calc(var(--r) - 0.5px),
-      var(--laranja) var(--r)
-    );
-  }
+/* computador: a linha é um traço só, desenhado pelo js/passos.js */
+.passos-linha {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.passos-trilho:not(.passos-escada) .passos-linha {
+  display: none;
+}
+
+.passos-escada .passos {
+  position: relative;
+}
+
+.passos-escada .passos-passo {
+  background: none;
+  border-color: transparent;
 }
 
 @media (min-width: 1000px) and (max-width: 1240px) {
@@ -463,23 +436,11 @@
 .passos-trilho.passos-fixa:not(.folha-viva) > .folha-pagina {
   margin-bottom: 90px;
 }
-.passos-trilho.passos-fixa .passos-passo,
-.passos-trilho.passos-fixa .passos-chegada {
+.passos-trilho.passos-escada .passos-passo,
+.passos-trilho.passos-escada .passos-chegada {
   opacity: 1;
   transform: none;
-  /* folga de 8px à direita: a curva de cada degrau passa um pouco da borda */
-  clip-path: inset(-70px calc((1 - var(--e)) * 108% - 8px) 0 0);
-}
-/* o recorte transforma cada degrau numa camada própria; sem esta ordem,
-   o degrau seguinte cobre a ponta da curva que vem do anterior */
-.passos-trilho.passos-fixa .passos-p1 {
-  z-index: 3;
-}
-.passos-trilho.passos-fixa .passos-p2 {
-  z-index: 2;
-}
-.passos-trilho.passos-fixa .passos-p3 {
-  z-index: 1;
+  clip-path: inset(0 calc((1 - var(--e)) * 100%) 0 0);
 }
 .passos-trilho.passos-fixa .passos-topo {
   opacity: 1;

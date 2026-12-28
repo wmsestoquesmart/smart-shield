@@ -179,7 +179,8 @@
 }
 
 .folha-viva.passos-fixa .passos {
-  position: static;
+  position: relative;
+  top: auto;
   margin: var(--topo, 90px) 8% 0;
 }
 
