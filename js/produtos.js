@@ -1459,6 +1459,7 @@ const produtos = [
  */
   {
     id: "limpa250",
+    destaque: true,
     nome: "Limpa Telas 250ml",
     descricao:
       "Limpeza eficiente para telas e superfícies sem deixar resíduos.",
@@ -1521,74 +1522,6 @@ const produtos = [
     ],
   },
 
-  {
-    id: "limpa500",
-    destaque: true,
-    nome: "Limpa Telas 500ml",
-    descricao:
-      "Maior rendimento para manter telas e superfícies sempre limpas.",
-    subtitulo:
-      "Versão de alta capacidade desenvolvida para rotinas profissionais, oferecendo excelente rendimento e limpeza eficiente para telas e dispositivos eletrônicos.",
-    categoria: "acessorios",
-    badge: "ALTO RENDIMENTO",
-    badgeClass: "badge-comum",
-    pagina: "./500ml.html",
-    imagem: "./imagens/produtos/limpa500.webp",
-    classe: "img-500",
-    cta: {
-      titulo:
-        "Mais rendimento, mais produtividade e a limpeza profissional que sua bancada precisa.",
-      botao: "Solicitar Informações",
-    },
-    features: [
-      {
-        titulo: "Alto Rendimento",
-        texto:
-          "Frasco de maior capacidade, ideal para ambientes com grande volume de atendimentos e instalações.",
-      },
-      {
-        titulo: "Limpeza Profissional",
-        texto:
-          "Remove marcas de dedos, poeira e resíduos sem comprometer a superfície dos dispositivos.",
-      },
-      {
-        titulo: "Uso Contínuo",
-        texto:
-          "Perfeito para assistências técnicas, lojas e operações que exigem limpeza frequente.",
-      },
-      {
-        titulo: "Acabamento Sem Resíduos",
-        texto:
-          "Proporciona uma aparência limpa e agradável, sem deixar manchas após a aplicação.",
-      },
-    ],
-    stats: [
-      {
-        nome: "Poder de Limpeza",
-        valor: 100,
-      },
-      {
-        nome: "Rendimento",
-        valor: 100,
-      },
-      {
-        nome: "Uso Profissional",
-        valor: 98,
-      },
-      {
-        nome: "Segurança para Telas",
-        valor: 98,
-      },
-      {
-        nome: "Economia",
-        valor: 95,
-      },
-      {
-        nome: "Remoção de Marcas",
-        valor: 99,
-      },
-    ],
-  },
   {
     "id": "tapete-grande",
     "nome": "Tapete Grande",
