@@ -19,6 +19,10 @@ aoCarregar(() => {
         `;
     }
     document.title = "Produto não encontrado | Smart Shield";
+    const foraDoGoogle = document.createElement("meta");
+    foraDoGoogle.name = "robots";
+    foraDoGoogle.content = "noindex";
+    document.head.append(foraDoGoogle);
     return;
   }
 
@@ -26,6 +30,7 @@ aoCarregar(() => {
 
   // aquela parte de clicar na disponibilidade/soliciar orçamento
   document.title = `${produto.nome} | Smart Shield`;
+  apresentarAoGoogle(produto);
   const mensagem = encodeURIComponent(
     `Olá! Vim pelo site da Smart Shield e gostaria de mais informações sobre ${produto.nome}.`,
   );
@@ -157,3 +162,28 @@ aoCarregar(() => {
   });
   revelar(relatedGrid.children);
 });
+
+// cada produto com a sua descrição, o seu endereço e o caminho até ele
+function apresentarAoGoogle(produto) {
+  const site = "https://www.smartshield.com.br/";
+  const endereco = `${site}individual.html?id=${encodeURIComponent(produto.id)}`;
+  const descricao = produto.subtitulo || produto.descricao;
+  if (descricao) document.querySelector('meta[name="description"]').content = descricao;
+
+  const oficial = document.createElement("link");
+  oficial.rel = "canonical";
+  oficial.href = endereco;
+
+  const caminho = document.createElement("script");
+  caminho.type = "application/ld+json";
+  caminho.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      ["Início", site],
+      ["Catálogo", `${site}catalogo.html`],
+      [produto.nome, endereco],
+    ].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
+  });
+  document.head.append(oficial, caminho);
+}
