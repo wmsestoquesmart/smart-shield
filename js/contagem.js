@@ -53,11 +53,12 @@
     ]
       .join(" ")
       .toLowerCase();
-    if (/links\.smartshield/.test(pista)) return "links";
     if (/instagram|\big\b/.test(pista)) return "instagram";
     if (/facebook|\bfb\b/.test(pista)) return "facebook";
     if (/whatsapp|\bwa\.me\b|\bwl\.co\b/.test(pista)) return "whatsapp";
     if (/google/.test(pista)) return "google";
+    // por último: o link de lá já vem marcado com a rede de onde a pessoa veio
+    if (/links\.smartshield/.test(pista)) return "links";
     return site && !/(^|\.)smartshield\.com\.br$/.test(site) ? "outro" : "direto";
   }
 
