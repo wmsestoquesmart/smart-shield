@@ -711,7 +711,28 @@ const produtos = [
         "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
       }
     ],
-    "stats": []
+    "stats": [
+      {
+        "nome": "Proteção Diária",
+        "valor": 97
+      },
+      {
+        "nome": "Qualidade do Material",
+        "valor": 97
+      },
+      {
+        "nome": "Durabilidade",
+        "valor": 95
+      },
+      {
+        "nome": "Transparência",
+        "valor": 93
+      },
+      {
+        "nome": "Sensibilidade ao Toque",
+        "valor": 90
+      }
+    ]
   },
   {
     "id": "cromatica",
@@ -746,7 +767,28 @@ const produtos = [
         "texto": "Folha com espessura de 0,16 mm, para recortar na medida do aparelho."
       }
     ],
-    "stats": []
+    "stats": [
+      {
+        "nome": "Estilo",
+        "valor": 98
+      },
+      {
+        "nome": "Exclusividade",
+        "valor": 95
+      },
+      {
+        "nome": "Acabamento Premium",
+        "valor": 93
+      },
+      {
+        "nome": "Proteção da Traseira",
+        "valor": 90
+      },
+      {
+        "nome": "Regeneração",
+        "valor": 85
+      }
+    ]
   },
   {
     "id": "coreana",
@@ -781,7 +823,28 @@ const produtos = [
         "texto": "Folha com espessura de 0,16 mm, para recortar na medida do aparelho."
       }
     ],
-    "stats": []
+    "stats": [
+      {
+        "nome": "Transparência",
+        "valor": 98
+      },
+      {
+        "nome": "Nitidez da Imagem",
+        "valor": 97
+      },
+      {
+        "nome": "Qualidade do Material",
+        "valor": 94
+      },
+      {
+        "nome": "Suavidade ao Toque",
+        "valor": 92
+      },
+      {
+        "nome": "Proteção Diária",
+        "valor": 90
+      }
+    ]
   },
   {
     "id": "tpu-hd",
@@ -816,7 +879,28 @@ const produtos = [
         "texto": "Folha com espessura de 0,16 mm, para recortar na medida do aparelho."
       }
     ],
-    "stats": []
+    "stats": [
+      {
+        "nome": "Nitidez da Imagem",
+        "valor": 98
+      },
+      {
+        "nome": "Transparência",
+        "valor": 98
+      },
+      {
+        "nome": "Fidelidade de Cores",
+        "valor": 97
+      },
+      {
+        "nome": "Sensibilidade ao Toque",
+        "valor": 96
+      },
+      {
+        "nome": "Proteção Diária",
+        "valor": 90
+      }
+    ]
   },
   {
     "id": "tpu-matte",
@@ -851,7 +935,28 @@ const produtos = [
         "texto": "Folha com espessura de 0,16 mm, para recortar na medida do aparelho."
       }
     ],
-    "stats": []
+    "stats": [
+      {
+        "nome": "Controle de Reflexos",
+        "valor": 90
+      },
+      {
+        "nome": "Proteção Diária",
+        "valor": 90
+      },
+      {
+        "nome": "Resistência a Marcas",
+        "valor": 88
+      },
+      {
+        "nome": "Conforto Visual",
+        "valor": 88
+      },
+      {
+        "nome": "Suavidade ao Toque",
+        "valor": 86
+      }
+    ]
   },
   {
     "id": "tpu-antiblue",
@@ -886,7 +991,28 @@ const produtos = [
         "texto": "Folha com espessura de 0,16 mm, para recortar na medida do aparelho."
       }
     ],
-    "stats": []
+    "stats": [
+      {
+        "nome": "Sensibilidade ao Toque",
+        "valor": 95
+      },
+      {
+        "nome": "Conforto Visual",
+        "valor": 94
+      },
+      {
+        "nome": "Nitidez da Imagem",
+        "valor": 92
+      },
+      {
+        "nome": "Proteção Diária",
+        "valor": 90
+      },
+      {
+        "nome": "Fidelidade de Cores",
+        "valor": 85
+      }
+    ]
   },
   {
     "id": "neogrip-transparente",
@@ -921,7 +1047,28 @@ const produtos = [
         "texto": "Folha com espessura de 0,16 mm, para recortar na medida do aparelho."
       }
     ],
-    "stats": []
+    "stats": [
+      {
+        "nome": "Aderência",
+        "valor": 95
+      },
+      {
+        "nome": "Conforto ao Segurar",
+        "valor": 95
+      },
+      {
+        "nome": "Preservação do Design Original",
+        "valor": 94
+      },
+      {
+        "nome": "Proteção da Traseira",
+        "valor": 92
+      },
+      {
+        "nome": "Resistência a Marcas",
+        "valor": 90
+      }
+    ]
   },
   {
     "id": "pelicula-branca",
@@ -956,7 +1103,24 @@ const produtos = [
         "texto": "Folha com espessura de 0,16 mm, para recortar na medida do aparelho."
       }
     ],
-    "stats": []
+    "stats": [
+      {
+        "nome": "Personalização",
+        "valor": 100
+      },
+      {
+        "nome": "Qualidade da Impressão",
+        "valor": 90
+      },
+      {
+        "nome": "Proteção da Traseira",
+        "valor": 90
+      },
+      {
+        "nome": "Acabamento",
+        "valor": 88
+      }
+    ]
   },
   {
     "id": "epu-privacidade-lisa",
@@ -991,7 +1155,28 @@ const produtos = [
         "texto": "Folha com espessura de 0,25 mm, para recortar na medida do aparelho."
       }
     ],
-    "stats": []
+    "stats": [
+      {
+        "nome": "Privacidade",
+        "valor": 94
+      },
+      {
+        "nome": "Regeneração",
+        "valor": 96
+      },
+      {
+        "nome": "Sensibilidade ao Toque",
+        "valor": 95
+      },
+      {
+        "nome": "Proteção Diária",
+        "valor": 94
+      },
+      {
+        "nome": "Nitidez da Imagem",
+        "valor": 90
+      }
+    ]
   },
   {
     "id": "epu-privacidade-fosca",
@@ -1026,7 +1211,28 @@ const produtos = [
         "texto": "Folha com espessura de 0,25 mm, para recortar na medida do aparelho."
       }
     ],
-    "stats": []
+    "stats": [
+      {
+        "nome": "Privacidade",
+        "valor": 95
+      },
+      {
+        "nome": "Regeneração",
+        "valor": 96
+      },
+      {
+        "nome": "Controle de Reflexos",
+        "valor": 95
+      },
+      {
+        "nome": "Proteção Diária",
+        "valor": 94
+      },
+      {
+        "nome": "Resistência a Marcas",
+        "valor": 90
+      }
+    ]
   },
   {
     "id": "tablet-transparente",
@@ -1061,7 +1267,28 @@ const produtos = [
         "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
       }
     ],
-    "stats": []
+    "stats": [
+      {
+        "nome": "Nitidez da Imagem",
+        "valor": 98
+      },
+      {
+        "nome": "Transparência",
+        "valor": 98
+      },
+      {
+        "nome": "Fidelidade de Cores",
+        "valor": 97
+      },
+      {
+        "nome": "Sensibilidade ao Toque",
+        "valor": 95
+      },
+      {
+        "nome": "Proteção Diária",
+        "valor": 90
+      }
+    ]
   },
   {
     "id": "tablet-fosca",
@@ -1096,7 +1323,28 @@ const produtos = [
         "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
       }
     ],
-    "stats": []
+    "stats": [
+      {
+        "nome": "Leitura em Ambientes Claros",
+        "valor": 92
+      },
+      {
+        "nome": "Controle de Reflexos",
+        "valor": 90
+      },
+      {
+        "nome": "Conforto Visual",
+        "valor": 90
+      },
+      {
+        "nome": "Proteção Diária",
+        "valor": 90
+      },
+      {
+        "nome": "Resistência a Marcas",
+        "valor": 88
+      }
+    ]
   },
   {
     "id": "macbook",
@@ -1127,7 +1375,28 @@ const produtos = [
         "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
       }
     ],
-    "stats": []
+    "stats": [
+      {
+        "nome": "Leitura em Ambientes Claros",
+        "valor": 92
+      },
+      {
+        "nome": "Controle de Reflexos",
+        "valor": 90
+      },
+      {
+        "nome": "Conforto Visual",
+        "valor": 90
+      },
+      {
+        "nome": "Proteção Diária",
+        "valor": 90
+      },
+      {
+        "nome": "Resistência a Marcas",
+        "valor": 88
+      }
+    ]
   },
   {
     "id": "macbook-coreana",
@@ -1158,7 +1427,28 @@ const produtos = [
         "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
       }
     ],
-    "stats": []
+    "stats": [
+      {
+        "nome": "Transparência",
+        "valor": 98
+      },
+      {
+        "nome": "Nitidez da Imagem",
+        "valor": 97
+      },
+      {
+        "nome": "Fidelidade de Cores",
+        "valor": 96
+      },
+      {
+        "nome": "Qualidade do Material",
+        "valor": 94
+      },
+      {
+        "nome": "Proteção Diária",
+        "valor": 90
+      }
+    ]
   },
   {
     "id": "macbook-privacidade",
@@ -1193,7 +1483,28 @@ const produtos = [
         "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
       }
     ],
-    "stats": []
+    "stats": [
+      {
+        "nome": "Privacidade",
+        "valor": 91
+      },
+      {
+        "nome": "Controle de Reflexos",
+        "valor": 94
+      },
+      {
+        "nome": "Discrição em Ambientes Públicos",
+        "valor": 91
+      },
+      {
+        "nome": "Proteção Diária",
+        "valor": 91
+      },
+      {
+        "nome": "Conforto Visual",
+        "valor": 90
+      }
+    ]
   },
   {
     id: "maqb",

@@ -93,6 +93,7 @@ aoCarregar(() => {
           })
           .join("")}
     </ul>
+    ${produto.categoria === "peliculas" ? '<p class="desempenho-nota">Comparativo entre as películas da Smart Shield, segundo a nossa avaliação.</p>' : ""}
 </section>
 
 <section class="chamada chamada-${esc(produto.categoria)}">

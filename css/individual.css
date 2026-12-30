@@ -187,6 +187,13 @@
   margin-top: 40px;
 }
 
+.desempenho-nota {
+  margin-top: 28px;
+  color: #a3a3a3;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
 .corte-linha-item {
   display: grid;
   grid-template-columns: minmax(0, 3.2fr) minmax(0, 7fr) clamp(130px, 12.5vw, 220px);
