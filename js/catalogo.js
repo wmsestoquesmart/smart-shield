@@ -150,6 +150,11 @@ aoCarregar(() => {
   const resumo = document.querySelector(".filtros-resumo");
   const vazio = document.querySelector(".sem-resultado");
   const verTodos = vazio.querySelector(".vazio-todos");
+  const verMais = document.querySelector(".ver-mais");
+  const LOTE = matchMedia("(max-width: 560px)").matches ? 8 : 12;
+  // voltando da página de um produto, a lista abre do mesmo tamanho
+  let limite = Math.max(LOTE, Number(history.state?.mostrar) || 0);
+  let filtroAnterior = null;
   let saidas = [];
   let vez = 0;
 
@@ -173,7 +178,7 @@ aoCarregar(() => {
     por("busca", campo.value.trim());
     const texto = novo.toString();
     history.replaceState(
-      history.state,
+      { ...history.state, mostrar: limite },
       "",
       window.location.pathname + (texto ? `?${texto}` : "") + window.location.hash,
     );
@@ -222,7 +227,7 @@ aoCarregar(() => {
   }
 
   // muda a altura da área, então só roda depois de medir os cards
-  function pintarResto(achados, visiveis) {
+  function pintarResto(achados, total, mostrando) {
     botoesTipo.forEach((botao) => {
       const id = botao.dataset.tipo;
       const ligado = tipos.has(id);
@@ -233,10 +238,11 @@ aoCarregar(() => {
     });
     areaTipos.hidden = botoesTipo.every((botao) => botao.disabled);
 
-    const total = visiveis.length;
     resumo.textContent = `${total} ${total === 1 ? "produto" : "produtos"}`;
     limparTudo.hidden = categoria === "all" && !tipos.size && !campo.value.trim();
 
+    verMais.hidden = mostrando >= total;
+    verMais.querySelector("p").textContent = `Mostrando ${mostrando} de ${total} produtos`;
     vazio.hidden = total > 0;
     if (total) return;
     const busca = campo.value.trim();
@@ -260,12 +266,18 @@ aoCarregar(() => {
   async function atualizar({ animado = true } = {}) {
     const minha = ++vez;
     if (!naCategoria({ categoria: "peliculas" })) tipos.clear();
+    // outro filtro ou outra busca: a lista recomeça curta
+    const filtro = [categoria, [...tipos].sort(), campo.value.trim()].join("|");
+    if (filtroAnterior !== null && filtro !== filtroAnterior) limite = LOTE;
+    filtroAnterior = filtro;
+
     const achados = buscar(itens, campo.value);
-    const ficam = new Set(
-      [...achados]
-        .filter((item) => naCategoria(item) && nosTipos(item))
-        .map((item) => item.card),
+    const doFiltro = itens.filter(
+      (item) => achados.has(item) && naCategoria(item) && nosTipos(item),
     );
+    // não vale um botão para mostrar só mais uma fileira
+    const quantos = doFiltro.length <= limite + 4 ? doFiltro.length : limite;
+    const ficam = new Set(doFiltro.slice(0, quantos).map((item) => item.card));
     pintarAbas(achados);
     guardarEndereco();
 
@@ -299,7 +311,7 @@ aoCarregar(() => {
     saidas = [];
 
     const visiveis = cards.filter((card) => !escondido(card));
-    pintarResto(achados, visiveis);
+    pintarResto(achados, doFiltro.length, visiveis.length);
     if (!animado) return;
 
     visiveis.forEach((card) => {
@@ -317,6 +329,17 @@ aoCarregar(() => {
       });
     });
   }
+
+  verMais.querySelector("button").addEventListener("click", (e) => {
+    const primeiroNovo = cards.filter((card) => !escondido(card)).length;
+    limite += LOTE;
+    atualizar();
+    // pelo teclado, continua a partir do primeiro produto que apareceu
+    if (e.detail === 0) {
+      const novo = cards.filter((card) => !escondido(card))[primeiroNovo];
+      (novo?.matches("a") ? novo : novo?.querySelector("a"))?.focus({ preventScroll: true });
+    }
+  });
 
   function irParaProdutos() {
     document.querySelector("#produtos").scrollIntoView({
@@ -397,6 +420,7 @@ aoCarregar(() => {
     campo.value = "";
     tipos.clear();
     categoria = "all";
+    limite = LOTE;
     atualizar({ animado: false });
   });
 
@@ -409,4 +433,10 @@ aoCarregar(() => {
   // voltando da página do produto, a pessoa continua onde estava
   const chegada = performance.getEntriesByType("navigation")[0]?.type;
   if (veioComFiltro && chegada === "navigate") irParaProdutos();
+  // os produtos chegam depois da página, então a rolagem é devolvida aqui
+  const rolagem = history.state?.rolagem;
+  if (chegada !== "navigate" && rolagem) scrollTo({ top: rolagem, behavior: "instant" });
+  addEventListener("pagehide", () =>
+    history.replaceState({ ...history.state, rolagem: Math.round(scrollY) }, ""),
+  );
 });

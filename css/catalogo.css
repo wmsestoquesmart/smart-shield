@@ -465,6 +465,57 @@ html {
   min-height: 80vh;
 }
 
+.ver-mais {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding-top: 40px;
+}
+
+.ver-mais[hidden] {
+  display: none;
+}
+
+.ver-mais p {
+  color: #a3a3a3;
+  font-size: 15px;
+}
+
+.ver-mais button {
+  padding: 18px 32px;
+  border: 1px solid #444;
+  border-radius: 16px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+
+.ver-mais button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .ver-mais button:hover {
+    border-color: #ff4e00;
+    background: #ff4e00;
+    color: #0a0a0a;
+  }
+}
+
+@media (max-width: 560px) {
+  .ver-mais button {
+    width: 100%;
+  }
+}
+
 .sem-resultado {
   padding: 24px 0 96px;
 }
