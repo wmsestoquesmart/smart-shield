@@ -1348,7 +1348,7 @@ const produtos = [
   },
   {
     "id": "macbook",
-    "nome": "Película MacBook Fosca",
+    "nome": "Película MacBook Fosca ou Transparente",
     "descricao": "Proteção para a tela do MacBook, na versão fosca ou transparente.",
     "subtitulo": "Película com folha de 360 x 220 mm para telas de MacBook, disponível com acabamento fosco ou transparente.",
     "categoria": "peliculas",

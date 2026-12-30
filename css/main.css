@@ -787,3 +787,24 @@ nav a:hover {
     padding: 16px 18px;
   }
 }
+
+/* celulares bem pequenos: o nome não encosta no botão do menu */
+@media (max-width: 350px) {
+  header {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .logo {
+    gap: 8px;
+  }
+
+  .logo span {
+    font-size: clamp(14px, 5.6vw, 18px);
+  }
+
+  .logo img {
+    width: 28px;
+    height: 28px;
+  }
+}
