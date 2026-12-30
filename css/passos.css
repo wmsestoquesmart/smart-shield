@@ -164,7 +164,7 @@
   outline-offset: 4px;
 }
 
-/* computador: a linha é um traço só, desenhado pelo js/passos.js */
+/* a linha é um traço só, desenhado pelo js/passos.js */
 .passos-linha {
   position: absolute;
   inset: 0;
@@ -173,15 +173,11 @@
   pointer-events: none;
 }
 
-.passos-trilho:not(.passos-escada) .passos-linha {
-  display: none;
-}
-
-.passos-escada .passos {
+.passos-viva .passos {
   position: relative;
 }
 
-.passos-escada .passos-passo {
+.passos-viva .passos-passo {
   background: none;
   border-color: transparent;
 }
@@ -284,49 +280,6 @@
     margin-top: 14px;
     max-width: 34em;
   }
-  /* curva de saída de cada degrau */
-  .passos-p1::before,
-  .passos-p2::before {
-    content: "";
-    position: absolute;
-    left: calc(var(--linha) * -1);
-    bottom: 0;
-    width: calc(var(--degrau) - var(--r) + var(--linha) + 1px);
-    height: var(--r);
-    border: solid var(--laranja);
-    border-width: 0 0 var(--linha) var(--linha);
-    border-bottom-left-radius: var(--r);
-  }
-  /* curva de entrada no degrau seguinte */
-  .passos-p2::after,
-  .passos-p3::after {
-    content: "";
-    position: absolute;
-    right: 100%;
-    top: calc(var(--linha) * -1);
-    width: var(--r);
-    height: var(--r);
-    background: radial-gradient(
-      circle at 0 100%,
-      transparent calc(var(--r) - var(--linha) - 0.5px),
-      var(--laranja) calc(var(--r) - var(--linha)) calc(var(--r) - 0.5px),
-      var(--piso) var(--r)
-    );
-  }
-  /* a linha se abre no bloco final */
-  .passos-p3::before {
-    content: "";
-    position: absolute;
-    right: 100%;
-    bottom: 0;
-    width: calc(var(--r) + var(--linha));
-    height: var(--r);
-    background: radial-gradient(
-      circle at 0 0,
-      transparent calc(var(--r) - 0.5px),
-      var(--laranja) var(--r)
-    );
-  }
   .passos-chegada {
     padding: 28px 24px 26px;
     border-radius: var(--r) 0 var(--r) var(--r);
@@ -419,8 +372,8 @@
 }
 .passos-trilho.passos-viva .passos-passo,
 .passos-trilho.passos-viva .passos-chegada {
-  opacity: calc(0.15 + var(--e) * 0.85);
-  transform: translateY(calc((1 - var(--e)) * 28px));
+  /* celular: tudo se abre de cima para baixo, junto com a ponta da linha */
+  clip-path: inset(0 0 calc((1 - var(--e)) * 100%) 0);
 }
 /* desktop: a seção fica parada e a linha vai se desenhando */
 .passos-trilho.passos-fixa .passos {
@@ -438,8 +391,6 @@
 }
 .passos-trilho.passos-escada .passos-passo,
 .passos-trilho.passos-escada .passos-chegada {
-  opacity: 1;
-  transform: none;
   clip-path: inset(0 calc((1 - var(--e)) * 100%) 0 0);
 }
 .passos-trilho.passos-fixa .passos-topo {

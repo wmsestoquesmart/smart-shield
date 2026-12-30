@@ -1029,76 +1029,6 @@ const produtos = [
     "stats": []
   },
   {
-    "id": "tpu-privacidade-lisa",
-    "nome": "Película TPU Privacidade Lisa",
-    "descricao": "Proteção visual eficiente para manter o conteúdo da tela mais reservado.",
-    "subtitulo": "Película de privacidade com acabamento liso, projetada para oferecer proteção visual eficiente e conforto durante o uso.",
-    "categoria": "peliculas",
-    "badge": "PRIVACIDADE",
-    "badgeClass": "badge-comum",
-    "pagina": "./individual.html?id=tpu-privacidade-lisa",
-    "imagem": "./imagens/produtos/tpu-priv-lisa.webp",
-    "classe": "",
-    "cta": {
-      "titulo": "Mais privacidade para usar o aparelho em qualquer lugar.",
-      "botao": "Solicitar Informações"
-    },
-    "features": [
-      {
-        "titulo": "Contra Olhares Laterais",
-        "texto": "Quem está ao lado enxerga a tela escura. Quem usa o aparelho vê o conteúdo de frente."
-      },
-      {
-        "titulo": "Acabamento Liso",
-        "texto": "Toque liso e imagem nítida para quem olha a tela de frente."
-      },
-      {
-        "titulo": "Resistente a Riscos e Impactos",
-        "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
-      },
-      {
-        "titulo": "180 x 120 mm",
-        "texto": "Folha com espessura de 0,16 mm, para recortar na medida do aparelho."
-      }
-    ],
-    "stats": []
-  },
-  {
-    "id": "tpu-privacidade-fosca",
-    "nome": "Película TPU Privacidade Fosca",
-    "descricao": "Combina privacidade e acabamento fosco para mais conforto visual.",
-    "subtitulo": "Película de privacidade com acabamento fosco, projetada para oferecer proteção visual eficiente e conforto durante o uso.",
-    "categoria": "peliculas",
-    "badge": "PRIVACIDADE FOSCA",
-    "badgeClass": "badge-comum",
-    "pagina": "./individual.html?id=tpu-privacidade-fosca",
-    "imagem": "./imagens/produtos/tpu-priv-fosca.webp",
-    "classe": "",
-    "cta": {
-      "titulo": "Privacidade e toque fosco em uma única película.",
-      "botao": "Solicitar Informações"
-    },
-    "features": [
-      {
-        "titulo": "Contra Olhares Laterais",
-        "texto": "Quem está ao lado enxerga a tela escura. Quem usa o aparelho vê o conteúdo de frente."
-      },
-      {
-        "titulo": "Acabamento Fosco",
-        "texto": "Reduz reflexos e disfarça as marcas de dedo."
-      },
-      {
-        "titulo": "Resistente a Riscos e Impactos",
-        "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
-      },
-      {
-        "titulo": "180 x 120 mm",
-        "texto": "Folha com espessura de 0,16 mm, para recortar na medida do aparelho."
-      }
-    ],
-    "stats": []
-  },
-  {
     "id": "tablet-transparente",
     "nome": "Película Tablet Transparente",
     "descricao": "Proteção transparente em folha grande para tablets.",
@@ -1170,7 +1100,7 @@ const produtos = [
   },
   {
     "id": "macbook",
-    "nome": "Película MacBook (Fosca ou Transparente)",
+    "nome": "Película MacBook Fosca",
     "descricao": "Proteção para a tela do MacBook, na versão fosca ou transparente.",
     "subtitulo": "Película com folha de 360 x 220 mm para telas de MacBook, disponível com acabamento fosco ou transparente.",
     "categoria": "peliculas",
@@ -1922,7 +1852,7 @@ const produtos = [
     "id": "cabo-tipo-c-60w-1m",
     "nome": "Cabo de Dados Tipo-C 60W 1 Metro",
     "descricao": "Carga super rápida de 60W em silicone líquido.",
-    "subtitulo": "Cabo de dados Tipo-C de 1 metro, com 60W de potência e construção em silicone líquido.",
+    "subtitulo": "Cabo de dados de 1 metro, com Tipo-C nas duas pontas, 60W de potência e construção em silicone líquido.",
     "categoria": "acessorios",
     "badge": "1 METRO",
     "badgeClass": "badge-comum",
@@ -1961,7 +1891,7 @@ const produtos = [
     "id": "cabo-tipo-c-60w-2m",
     "nome": "Cabo de Dados Tipo-C 60W 2 Metros",
     "descricao": "Carga super rápida de 60W com 2 metros de alcance.",
-    "subtitulo": "Cabo de dados Tipo-C de 2 metros, com 60W de potência e construção em silicone líquido.",
+    "subtitulo": "Cabo de dados de 2 metros, com Tipo-C nas duas pontas, 60W de potência e construção em silicone líquido.",
     "categoria": "acessorios",
     "badge": "2 METROS",
     "badgeClass": "badge-comum",
@@ -2078,7 +2008,7 @@ const ORDEM_PELICULAS = [
   "uvfosca", "uvhd", "uvprivlisa", "uvprivfosca",
   "tpu-hd", "tpu-matte", "tpu-antiblue",
   "neofosco", "neogrip-transparente", "golden", "pelicula-branca",
-  "epu-privacidade-lisa", "epu-privacidade-fosca", "tpu-privacidade-lisa", "tpu-privacidade-fosca",
+  "epu-privacidade-lisa", "epu-privacidade-fosca",
   "tablet-transparente", "tablet-fosca", "macbook", "macbook-coreana", "macbook-privacidade",
   "basicfosco", "basichd",
 ];

@@ -1,7 +1,8 @@
 // Final da home: os passos aparecem conforme a rolagem e, no fim deles,
 // a página se abre como uma folha e mostra o rodapé que estava embaixo.
 // Desktop: a tela fica parada e a escada se desenha enquanto o usuário rola.
-// Celular/tablet (ou tela baixa): cada passo entra quando chega na altura dos olhos.
+// Celular/tablet: a linha desce se desenhando com a rolagem e cada passo
+// surge quando ela chega nele.
 (function () {
   const trilho = document.querySelector(".passos-trilho");
   if (!trilho) return;
@@ -20,6 +21,60 @@
     falhou = true;
     medir(); // volta ao rodapé comum, depois da página
   });
+  // celular: a mesma linha, descendo pela esquerda dos passos
+  let coluna = null;
+  function desenharColuna() {
+    itens.forEach((el) => el.style.setProperty("--e", 1)); // mede tudo no lugar final
+    const area = secao.getBoundingClientRect();
+    const caixas = itens.map((el) => el.getBoundingClientRect());
+    const m = Math.max(2, nitido(4)) / 2;
+    const x = caixas.slice(0, 3).map((c) => nitido(c.left) - area.left + m);
+    const y = caixas.map((c) => nitido(c.top - area.top));
+    const direita = caixas[0].right - area.left;
+    const raio = parseFloat(getComputedStyle(secao).getPropertyValue("--r"));
+    const fim = y[3] + 2; // entra um pouco embaixo do bloco laranja
+
+    let ida = `M${x[0] - m} ${y[0]}`;
+    let volta = "";
+    let chao = `M${x[0]} ${y[0]}`;
+    for (const i of [1, 2]) {
+      const [de, para, b] = [x[i - 1], x[i], y[i] - m];
+      const r = Math.min(raio, (para - de) / 2);
+      const [fora, dentro] = [r + m, r - m];
+      ida +=
+        `V${b - r}A${fora} ${fora} 0 0 0 ${de + r} ${b + m}` +
+        `H${para - r}A${dentro} ${dentro} 0 0 1 ${para - m} ${b + r}`;
+      volta =
+        `V${b + r}A${fora} ${fora} 0 0 0 ${para - r} ${b - m}` +
+        `H${de + r}A${dentro} ${dentro} 0 0 1 ${de + m} ${b - r}` + volta;
+      chao += `V${b - r}A${r} ${r} 0 0 0 ${de + r} ${b}H${para - r}A${r} ${r} 0 0 1 ${para} ${b + r}`;
+    }
+    ida += `V${y[3] - raio}A${raio} ${raio} 0 0 1 ${x[2] - m - raio} ${y[3]}V${fim}H${x[2] + m}`;
+    chao += `V${fim}H${direita}V${y[0] + raio}A${raio} ${raio} 0 0 0 ${direita - raio} ${y[0]}Z`;
+
+    linha.setAttribute("viewBox", `0 0 ${area.width} ${area.height}`);
+    linha.children[0].setAttribute("d", chao);
+    linha.children[1].setAttribute("d", `${ida}${volta}V${y[0]}Z`);
+
+    // a ponta da linha anda numa altura fixa da tela, e o bloco final
+    // precisa terminar de abrir antes de a página parar e virar folha
+    const vh = alturaMedida;
+    const bloco = caixas[3].height + pagina.getBoundingClientRect().bottom - caixas[3].bottom;
+    const ponta = Math.min(vh * 0.92, Math.max(vh * 0.7, vh + 160 - bloco));
+    const abrir = Math.max(80, Math.min(vh * 0.3, (ponta + bloco - vh) * 0.85));
+    coluna = { y, altura: area.height, fim, ponta, abrir };
+  }
+
+  function atualizarColuna() {
+    const { y, altura: total, fim, ponta, abrir } = coluna;
+    const ate = ponta - secao.getBoundingClientRect().top;
+    itens.forEach((el, i) => {
+      const trecho = i < 3 ? y[i + 1] - y[i] : abrir;
+      el.style.setProperty("--e", clamp((ate - y[i]) / trecho).toFixed(3));
+    });
+    linha.style.clipPath = `inset(0 0 ${(total - Math.max(0, Math.min(ate, fim))).toFixed(1)}px 0)`;
+  }
+
   // quando cada passo começa e quanto da rolagem ele leva (fração de 0 a 1)
   const ETAPAS = [
     [0.06, 0.2],
@@ -29,7 +84,7 @@
   ];
   const clamp = (v) => Math.min(1, Math.max(0, v));
 
-  // computador: chão e linha da escada num desenho só, sem emendas
+  // chão e linha da escada num desenho só, sem emendas
   const linha = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   linha.setAttribute("class", "passos-linha");
   linha.setAttribute("aria-hidden", "true");
@@ -38,8 +93,9 @@
   secao.prepend(linha);
   let beiras = []; // onde cada passo começa, em % da largura
 
+  const nitido = (v) => Math.round(v * devicePixelRatio) / devicePixelRatio;
+
   function desenharLinha(escala) {
-    const nitido = (v) => Math.round(v * devicePixelRatio) / devicePixelRatio;
     const area = secao.getBoundingClientRect();
     const caixas = itens.map((el) => el.getBoundingClientRect());
     const x = caixas.map((c) => nitido(c.left) - area.left);
@@ -127,6 +183,7 @@
       }
     }
     if (larga) desenharLinha(fixa ? escala : 1);
+    else desenharColuna();
     atualizar();
   }
 
@@ -152,11 +209,7 @@
       });
       linha.style.clipPath = `inset(0 ${(100 - ate).toFixed(3)}% 0 0)`;
     } else {
-      const vh = innerHeight;
-      itens.forEach((el) => {
-        const t = el.getBoundingClientRect().top;
-        el.style.setProperty("--e", clamp((vh * 0.94 - t) / (vh * 0.26)).toFixed(3));
-      });
+      atualizarColuna();
     }
     if (folha) {
       // termina um pouco antes do fim, para o rodapé já estar inteiro ao parar
