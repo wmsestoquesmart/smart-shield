@@ -738,7 +738,7 @@ const produtos = [
     "id": "cromatica",
     "nome": "Película Cromática",
     "descricao": "Acabamento iridescente com tecnologia autorreparável.",
-    "subtitulo": "Película em TPU iridescente, que muda de cor conforme a luz, com proteção premium e tecnologia autorreparável.",
+    "subtitulo": "Película em TPU iridescente para a traseira do aparelho, que muda de cor conforme a luz, com proteção premium e tecnologia autorreparável.",
     "categoria": "peliculas",
     "badge": "IRIDESCENTE",
     "badgeClass": "badge-destaque",
@@ -1040,7 +1040,7 @@ const produtos = [
       },
       {
         "titulo": "Resistente a Riscos e Impactos",
-        "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
+        "texto": "Ajuda a proteger a traseira dos riscos e das batidas do dia a dia."
       },
       {
         "titulo": "180 x 120 mm",
@@ -1074,7 +1074,7 @@ const produtos = [
     "id": "pelicula-branca",
     "nome": "Película Branca para Impressão",
     "descricao": "Película branca para imprimir fotos e personalizar aparelhos.",
-    "subtitulo": "Película branca feita para impressão, para a sua loja criar peças personalizadas com fotos, nomes e artes do cliente.",
+    "subtitulo": "Película branca para a traseira do aparelho, feita para a sua loja imprimir peças personalizadas com fotos, nomes e artes do cliente.",
     "categoria": "peliculas",
     "badge": "PERSONALIZAÇÃO",
     "badgeClass": "badge-comum",
@@ -1096,7 +1096,7 @@ const produtos = [
       },
       {
         "titulo": "Resistente a Riscos e Impactos",
-        "texto": "Ajuda a proteger a tela dos riscos e das batidas do dia a dia."
+        "texto": "Ajuda a proteger a traseira dos riscos e das batidas do dia a dia."
       },
       {
         "titulo": "180 x 120 mm",
