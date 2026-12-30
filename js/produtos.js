@@ -1377,11 +1377,11 @@ const produtos = [
     ],
     "stats": [
       {
-        "nome": "Leitura em Ambientes Claros",
+        "nome": "Leitura em Ambientes Claros (fosca)",
         "valor": 92
       },
       {
-        "nome": "Controle de Reflexos",
+        "nome": "Controle de Reflexos (fosca)",
         "valor": 90
       },
       {
@@ -1393,7 +1393,7 @@ const produtos = [
         "valor": 90
       },
       {
-        "nome": "Resistência a Marcas",
+        "nome": "Resistência a Marcas (fosca)",
         "valor": 88
       }
     ]
